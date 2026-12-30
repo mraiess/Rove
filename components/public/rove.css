@@ -1012,3 +1012,9 @@
     margin-bottom: 96px;
   }
 }
+
+@media (max-width: 540px) {
+  :lang(fr) .lp-intro h1 em span {
+    display: block;
+  }
+}

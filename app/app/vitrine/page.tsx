@@ -17,7 +17,7 @@ import {
   themes,
 } from "@/lib/showcase";
 import { currencyCodes, minor } from "@/lib/money";
-import { Thumb } from "@/components/common";
+import { Thumb } from "@/components/identity";
 import { AgencyPage } from "@/components/public/agency";
 import "./editor.css";
 

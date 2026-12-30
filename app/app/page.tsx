@@ -156,6 +156,12 @@ function Desk({ initial }: { initial: Workspace }) {
     window.scrollTo(0, 0);
   }
   const [panel, setPanel] = useState<Panel | null>(null);
+  useEffect(() => {
+    if (error && panel)
+      document
+        .querySelector<HTMLElement>("dialog[open] .command-error")
+        ?.scrollIntoView({ block: "nearest" });
+  }, [error, panel]);
   const local = useInspectionDrafts(actor.id, panel?.kind);
   const draftCount = local.drafts?.length ?? 0;
   const [notice, setNotice] = useState("");
@@ -535,7 +541,7 @@ function Desk({ initial }: { initial: Workspace }) {
             </div>
           )}
           {error && (
-            <p role="alert" className="error">
+            <p role="alert" className="error command-error">
               {tr(error)}
             </p>
           )}

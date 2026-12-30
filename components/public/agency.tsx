@@ -254,7 +254,14 @@ export function AgencyPage({
       <main id="accueil" tabIndex={-1}>
         <section className="agency-hero">
           <div className="road">
-            <Image src="/route.png" fill alt="" sizes="(max-width: 740px) 100vw, 65vw" preload />
+            <Image
+              src="/route.png"
+              fill
+              alt=""
+              sizes="(max-width: 740px) 100vw, 65vw"
+              preload
+              fetchPriority="high"
+            />
           </div>
           <div className="agency-width">
             <div className="agency-copy">
@@ -363,6 +370,7 @@ export function AgencyPage({
           </div>
           {!cars.length && (
             <div className="no-models">
+              <span className="journey-line" aria-hidden />
               {site.cars.length ? (
                 <>
                   {tr("Aucun véhicule ne correspond aux filtres.")}{" "}

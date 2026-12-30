@@ -864,5 +864,7 @@
   "Minimum value": "Valeur minimale",
   "Maximum value": "Valeur maximale",
   "Check the value and the allowed increments.": "Vérifiez la valeur et les intervalles autorisés.",
-  "Check the format of this field.": "Vérifiez le format de ce champ."
+  "Check the format of this field.": "Vérifiez le format de ce champ.",
+  "Withdraw this schedule change request?": "Retirer cette demande de changement d’horaire ?",
+  "Discard this unsent photo from this device?": "Supprimer de cet appareil la photo en attente d’envoi ?"
 }

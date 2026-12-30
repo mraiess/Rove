@@ -387,13 +387,16 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
       <main tabIndex={-1}>
         <section className="lp-hero">
           <div className="lp-scenery">
-            <Image src="/horizon.png" sizes="100vw" alt="" fill preload />
+            <Image src="/horizon.png" sizes="100vw" alt="" fill preload fetchPriority="high" />
           </div>
           <div className="lp-intro">
             <span className="journey-line" aria-hidden />
             <h1>
               {tr("Votre agence de location")} <br />
-              <em>{tr("de voitures en un coup d’œil.")}</em>
+              <em>
+                {tr.locale === "fr" && <>de voitures </>}
+                <span>{tr("en un coup d’œil.")}</span>
+              </em>
             </h1>
             <p>
               {tr(

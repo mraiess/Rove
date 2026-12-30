@@ -613,7 +613,7 @@ export function Invite({ commit, busy }: ActionProps) {
     <form className="stack" onSubmit={submit}>
       <label>
         {tr("Employee email")}
-        <input name="email" type="email" required />
+        <input name="email" type="email" maxLength={254} required />
       </label>
       <p>
         {tr(

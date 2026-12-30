@@ -147,7 +147,7 @@ a:is(.lp-main, .agency-action):active {
 .secret-field .reveal-secret {
   position: absolute;
   right: 4px;
-  bottom: 2px;
+  top: 26px;
   width: 38px;
   height: 38px;
   color: var(--muted);
@@ -277,8 +277,4 @@ a:is(.lp-main, .agency-action):active {
 }
 :is(input, select, textarea)[aria-invalid="true"] {
   border-color: var(--red-text);
-}
-.secret-field .reveal-secret {
-  top: 26px;
-  bottom: auto;
 }

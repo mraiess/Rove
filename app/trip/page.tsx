@@ -2,7 +2,7 @@
 import { Skeleton } from "@/components/journey";
 import { useText, PreferencesBar } from "@/components/appearance";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useState, useRef, useSyncExternalStore, type FormEvent } from "react";
 import {
   RefreshCw,
   CalendarPlus,
@@ -67,7 +67,10 @@ function TripView({ token, lock }: { token: string; lock: () => void }) {
   const [change, setChange] = useState("");
   const [desired, setDesired] = useState("");
   const [inspectionId, setInspectionId] = useState("");
+  const sending = useRef(false);
   async function send(payload: object) {
+    if (sending.current) return false;
+    sending.current = true;
     setBusy(true);
     setError("");
     try {
@@ -88,6 +91,7 @@ function TripView({ token, lock }: { token: string; lock: () => void }) {
       setError(feedback(err));
       return false;
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }
@@ -422,7 +426,10 @@ function TripView({ token, lock }: { token: string; lock: () => void }) {
               <button
                 className="link red"
                 disabled={busy}
-                onClick={() => void send({ action: "withdraw", requestId: r.id })}
+                onClick={() => {
+                  if (window.confirm(tr("Withdraw this schedule change request?")))
+                    void send({ action: "withdraw", requestId: r.id });
+                }}
               >
                 {tr("Withdraw time request")}
               </button>
