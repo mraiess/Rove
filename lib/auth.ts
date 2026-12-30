@@ -24,6 +24,11 @@ export async function limitLogin(input: unknown, recovery = false) {
   await limitAttempts(recovery ? "recover:" + digest(data.email) : data.email);
 }
 
+export async function limitRegistration(input: unknown, action: "join" | "register") {
+  const { email } = registration.parse(input);
+  await limitAttempts(action + ":" + digest(email));
+}
+
 export async function limitAccount(session?: string) {
   if (!session) throw new Problem(401, "Sign in to continue.");
   await limitAttempts("account:" + digest(session));
@@ -192,8 +197,9 @@ export async function manageAccount(
   } else if (data.operation === "change-password") {
     if (data.password === data.current) throw new Problem(422, "Choose a different password.");
     await replacePassword(db, actor.agency, actor.id, data.password);
-    replacement = (await db.query("INSERT INTO sessions(staff_id) VALUES($1) RETURNING id", [actor.id]))
-      .rows[0].id;
+    replacement = (
+      await db.query("INSERT INTO sessions(staff_id) VALUES($1) RETURNING id", [actor.id])
+    ).rows[0].id;
   }
   await logAccount(db, actor.agency, actor.id, data.operation);
   await db.query("DELETE FROM login_attempts WHERE email=$1", ["account:" + digest(session)]);

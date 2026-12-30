@@ -1,3 +1,4 @@
+import { readBody } from "@/lib/request-body";
 import { readEditor, uploadCatalogueImage, readCatalogueImage } from "@/lib/publication";
 import { readVehiclePhoto } from "@/lib/vehicle-photos";
 import { readPhoto, upload } from "@/lib/evidence";
@@ -10,6 +11,7 @@ import {
   identify,
   limitAccount,
   limitLogin,
+  limitRegistration,
   localDemo,
   manageAccount,
 } from "@/lib/auth";
@@ -105,9 +107,12 @@ async function route(request: Request, ctx: Context) {
       throw new Problem(403, "Use the configured rental desk address.");
     }
     if (vehicleUpload) {
-      const length = Number(request.headers.get("content-length"));
-      if (!length || length > 8388608 + 32768) throw new Problem(413, "Choose a photo up to 8 MB.");
-      const form = await request.formData().catch(() => null);
+      const raw = await readBody(request, 8388608 + 32768, true);
+      const form = await new Response(raw, {
+        headers: { "Content-Type": request.headers.get("content-type")! },
+      })
+        .formData()
+        .catch(() => null);
       const file = form?.get("photo");
       const values = form?.get("data");
       if (
@@ -123,9 +128,7 @@ async function route(request: Request, ctx: Context) {
       return await command(JSON.parse(values), Buffer.from(await file.arrayBuffer()));
     }
     if (action === "photo" || action === "catalogue-image") {
-      const length = Number(request.headers.get("content-length"));
-      if (!length || length > 8388608) throw new Problem(413, "Choose a photo up to 8 MB.");
-      const bytes = Buffer.from(await request.arrayBuffer());
+      const bytes = await readBody(request, 8388608, true);
       return json(
         await transaction(async (db) => {
           const actor = await identify(db, session.id);
@@ -137,12 +140,10 @@ async function route(request: Request, ctx: Context) {
         }),
       );
     }
-    if (
-      Number(request.headers.get("content-length")) >
-      (["import", "import-preview", "site"].includes(action) ? 256000 : 16384)
-    )
-      throw new Problem(413, "Request too large.");
-    const input: unknown = await request.json();
+    const max = ["import", "import-preview", "site"].includes(action) ? 256000 : 16384;
+    const input: unknown = JSON.parse((await readBody(request, max)).toString("utf8"));
+    if (!input || typeof input !== "object" || Array.isArray(input))
+      throw new Problem(422, "Check the required fields and try again.");
     if (action === "trip-photo") {
       const bytes = await tripTransaction(async (db) => {
         const booking = await authorizeTrip(db, input);
@@ -169,6 +170,7 @@ async function route(request: Request, ctx: Context) {
     }
     if (["demo", "register", "join", "login", "recover"].includes(action)) {
       if (action === "login" || action === "recover") await limitLogin(input, action === "recover");
+      if (action === "join" || action === "register") await limitRegistration(input, action);
       session.id = await transaction(async (db) => {
         const id = await authenticate(
           db,
