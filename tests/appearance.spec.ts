@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, observe } from "./observe";
 import { AxeBuilder } from "@axe-core/playwright";
 
 const press = (p: Page, name: string) => p.getByRole("button", { name, exact: true }).click();
@@ -6,7 +6,9 @@ async function audit(p: Page) {
   const { violations } = await new AxeBuilder({ page: p })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
-  expect.soft(violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary])).toEqual([]);
+  expect
+    .soft(violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]))
+    .toEqual([]);
 }
 test("display preferences survive reload and the signup form keeps its values", async ({ page }) => {
   await page.goto("/inscription");
@@ -60,6 +62,7 @@ test("a French quote retains its amounts and terms when the customer switches la
   const code = await page.locator(".access-code").innerText();
   const visitor = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const guest = await visitor.newPage();
+  await observe(guest);
   await guest.goto(url);
   await guest.getByLabel("Code d’accès").fill(code);
   await press(guest, "Mode nuit");

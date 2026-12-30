@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, observe } from "./observe";
 import { randomUUID } from "node:crypto";
 import { AxeBuilder } from "@axe-core/playwright";
 import sharp from "sharp";
@@ -176,6 +176,7 @@ test("the quote and public catalogue receive only the separately published copy"
   test.setTimeout(60000);
   const outsider = await browser.newContext();
   const guest = await outsider.newPage();
+  await observe(guest);
   const slug = "fleet-" + randomUUID();
   await signup(page);
   await click(page, "Ajouter votre premier véhicule");
@@ -283,6 +284,7 @@ test("an invited teammate can see but cannot change the fleet photo and loses ac
   const invitation = await page.getByLabel("Lien d’invitation").inputValue();
   await click(page, "Fermer");
   const worker = await browser.newPage();
+  await observe(worker);
   await worker.goto(invitation);
   await worker.getByLabel("Votre nom").fill("Sample employee");
   await worker.getByLabel("E-mail", { exact: true }).fill(address);

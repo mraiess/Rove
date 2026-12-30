@@ -1,5 +1,5 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, observe } from "./observe";
 import { randomUUID } from "node:crypto";
 
 // Run the original rental workflows in English, including separate customer browsers.
@@ -74,12 +74,17 @@ test("owner creates an agency, invites two employees and resolves a real overlap
     const url = await page.getByLabel("Invitation link").inputValue();
     await click(page, "Close");
     const employee = await browser.newPage();
+    await observe(employee);
     employees.push(employee);
     await employee.goto(url);
     await employee.getByLabel("Your name").fill(name);
     await loginFields(employee, email, password);
     await click(employee, "Join your team");
     await checkCalendar(employee);
+    await employee.goto("/app#team");
+    await employee.reload();
+    await checkCalendar(employee);
+    expect((await employee.request.get("/api/v1/site")).status()).toBe(403);
     await expect(employee.getByRole("button", { name: "Team" })).toHaveCount(0);
     await click(employee, "New booking");
     await employee.getByLabel("Customer name").fill(name + " customer");
@@ -95,7 +100,7 @@ test("owner creates an agency, invites two employees and resolves a real overlap
   await expect(conflict.getByText(/This car is already reserved/)).toBeVisible();
   await expect(conflict.getByLabel("Customer name")).toHaveValue(/customer/);
   await page.reload();
-  await checkCalendar(page);
+  await expect(page.locator(".top nav [aria-current]")).toHaveText("Team");
   await click(page, "Bookings");
   await expect(page.locator(".list-row")).toHaveCount(1);
   await page.locator(".list-row").click();
@@ -198,6 +203,7 @@ test("a customer's code opens only their quote, accepts it and shows manual sett
   const url = await page.getByLabel("Trip link").inputValue();
   const code = await page.locator(".access-code").innerText();
   const customer = await browser.newPage({ viewport: { width: 390, height: 840 } });
+  await observe(customer);
   customer.setDefaultTimeout(7500);
   await customer.goto(url);
   await customer.getByLabel("Access code").fill(code);
@@ -327,6 +333,7 @@ test("a phone resumes an interrupted inspection and the private trip gets a pair
   const url = await page.getByLabel("Trip link").inputValue();
   const code = await page.locator(".access-code").innerText();
   const customer = await browser.newPage();
+  await observe(customer);
   await customer.goto(url);
   await customer.getByLabel("Access code").fill(code);
   await click(customer, "View trip");
@@ -523,6 +530,7 @@ test("a customer compares a quote on a phone and books the second vehicle with i
   await click(page, "Customer trip");
   await click(page, "Create private link");
   const customer = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  await observe(customer);
   customer.setDefaultTimeout(8000);
   await customer.goto(await page.getByLabel("Trip link").inputValue());
   await customer.getByLabel("Access code").fill(await page.locator(".access-code").innerText());
@@ -567,6 +575,7 @@ test("a customer saves pickup directions and gets an approved later pickup", asy
   const code = await page.locator(".access-code").innerText();
   const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
   const customer = await ctx.newPage();
+  await observe(customer);
   customer.setDefaultTimeout(8500);
   await customer.goto(await page.getByLabel("Trip link").inputValue());
   await customer.getByLabel("Access code").fill(code);
@@ -804,6 +813,7 @@ test("account controls end other sessions, rotate the password and recover once 
   await click(page, "Create agency");
   await checkCalendar(page);
   const second = await browser.newPage();
+  await observe(second);
   await openDemo(second);
   await signOut(second);
   async function loginSecond(password: string) {
@@ -888,6 +898,7 @@ test("a shared phone locks a trip, clears private state on a second link and res
   const a = await share(/Youssef Amrani/);
   const b = await share(/Sofia Rossi/);
   const phone = await browser.newPage({ viewport: { width: 320, height: 760 } });
+  await observe(phone);
   const response = await phone.goto(a.url);
   expect(response?.headers()["referrer-policy"]).toBe("no-referrer");
   async function unlock(code: string) {
@@ -921,8 +932,7 @@ test("a shared phone locks a trip, clears private state on a second link and res
   await phone.goto(a.url);
   await unlock(a.code);
   await page.reload();
-  await checkCalendar(page);
-  await click(page, "Bookings");
+  await expect(page.locator(".top nav [aria-current]")).toHaveText("Bookings");
   await page.getByRole("button", { name: /Sofia Rossi/ }).click();
   await click(page, "Customer trip");
   await expect(page.getByText(/Access paused/)).toBeVisible();

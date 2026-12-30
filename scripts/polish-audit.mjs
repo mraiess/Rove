@@ -8,6 +8,8 @@ const phase = process.argv[2] ?? "after";
 assert(["before", "after"].includes(phase));
 const root = "docs/polish/" + phase;
 await mkdir(root, { recursive: true });
+await mkdir(".git/polish", { recursive: true });
+if (phase === "after") await mkdir("docs/polish/night", { recursive: true });
 const origin = "http://127.0.0.1:3310";
 const browser = await chromium.launch({
   executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined,
@@ -41,7 +43,7 @@ async function create() {
     const path = new URL(r.url()).pathname;
     if (
       r.status() >= 400 &&
-      !(r.status() === 401 && path === "/api/v1/workspace") &&
+      !(r.status() === 401 && ["/api/v1/workspace", "/api/v1/site"].includes(path)) &&
       !(r.status() === 404 && ["/indisponible", "/agences/indisponible"].includes(path))
     )
       results.requests.push([r.status(), path]);
@@ -104,16 +106,23 @@ async function inspect(p, name, selector = "h1", screens = true) {
     });
     results.states++;
     if (bad.length) results.issues.push({ name, width, bad });
-    if (screens && [390, 1440].includes(width)) {
-      await p.screenshot({
-        type: "jpeg",
-        quality: 82,
-        path: root + "/" + name + "-" + width + ".jpg",
-        fullPage: true,
-        animations: "disabled",
-      });
-    }
-    if ([390, 1440].includes(width)) {
+    if (![390, 1440].includes(width)) continue;
+    const night = phase === "after" && screens && name !== "quote-form";
+    const theme = p.locator(".preferences button[aria-pressed]").first();
+    for (const themeName of night ? [phase, "night"] : [phase]) {
+      if (themeName === "night") {
+        await theme.click();
+        await p.locator('html[data-appearance="dark"]').waitFor();
+        await p.evaluate(() => window.scrollTo(0, 0));
+      }
+      if (screens)
+        await p.screenshot({
+          type: "jpeg",
+          quality: 82,
+          path: "docs/polish/" + themeName + "/" + name + "-" + width + ".jpg",
+          fullPage: true,
+          animations: "disabled",
+        });
       const audit = await new AxeBuilder({ page: p })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
@@ -124,7 +133,12 @@ async function inspect(p, name, selector = "h1", screens = true) {
           v.id,
           v.impact,
           v.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary?.slice(0, 135)]),
+          themeName,
         ]);
+      if (themeName === "night") {
+        await theme.click();
+        await p.locator('html[data-appearance="light"]').waitFor();
+      }
     }
   }
   console.log(name, results.states, results.issues.length, results.axe.length);
@@ -201,6 +215,11 @@ try {
       console: results.console.slice(0, 3),
     }).slice(0, 1600),
   );
+  if (phase === "after") {
+    assert.equal(results.states, 120);
+    for (const key of ["issues", "axe", "console", "errors", "requests"])
+      assert.deepEqual(results[key], [], key);
+  }
 } finally {
   await browser.close();
 }
