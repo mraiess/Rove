@@ -210,17 +210,24 @@ export function VehiclePhotoForm({
         <>
           <label>
             {tr("Make and model")}
-            <input required name="model" maxLength={80} placeholder={tr("e.g. Volkswagen Golf")} />
+            <input
+              required
+              name="model"
+              pattern={".*\\S.*"}
+              maxLength={80}
+              placeholder={tr("e.g. Volkswagen Golf")}
+            />
           </label>
           <label>
             {tr("License plate")}
-            <input required name="plate" maxLength={24} />
+            <input required name="plate" pattern={".*\\S.*"} maxLength={24} />
           </label>
           <label>
             {tr("Category")}
             <input
               required
               name="category"
+              pattern={".*\\S.*"}
               list="categories"
               maxLength={30}
               placeholder={tr("e.g. Compact")}

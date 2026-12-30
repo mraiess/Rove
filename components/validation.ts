@@ -5,7 +5,8 @@ type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 function message(field: Field, language: Language) {
   const t = translator(language);
   const error = field.validity;
-  if (error.valueMissing) return t("Complete this field.");
+  if (error.valueMissing || (error.patternMismatch && !field.value.trim()))
+    return t("Complete this field.");
   if (error.typeMismatch && field.type === "email") return t("Use an address like name@example.com.");
   if (!(field instanceof HTMLSelectElement) && (error.tooShort || error.tooLong)) {
     const limit = error.tooShort ? field.minLength : field.maxLength;

@@ -91,7 +91,7 @@ export function Access({
               <>
                 <label>
                   {tr("Agency name")}
-                  <input name="company" required maxLength={80} />
+                  <input name="company" pattern={".*\\S.*"} required maxLength={80} />
                 </label>
                 <label>
                   {tr("Agency time zone")}
@@ -106,7 +106,7 @@ export function Access({
             {(mode === "join" || mode === "register") && (
               <label>
                 {tr("Your name")}
-                <input name="name" autoComplete="name" required maxLength={64} />
+                <input name="name" pattern={".*\\S.*"} autoComplete="name" required maxLength={64} />
               </label>
             )}
             <label>

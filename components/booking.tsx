@@ -110,6 +110,7 @@ export function BookingForm({ data, panel, commit, done, busy }: Props) {
         <input
           required
           name="title"
+          pattern={".*\\S.*"}
           maxLength={80}
           key={String(service)}
           defaultValue={old?.title ?? (service ? "" : draft?.repeat?.title)}
