@@ -19,13 +19,19 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const site = await getSite(slug);
   const tr = translator(await pageLanguage());
-  return {
+  const metadata = {
     title: site.name + " · " + tr("Location de voitures à") + " " + site.city,
     description:
       (slug === "exemple" ? tr(site.description) : site.description) ||
       (tr.locale === "fr"
         ? "Consultez le catalogue de " + site.name + " et demandez un devis."
         : "Browse the fleet at " + site.name + " and request a quote."),
+  };
+  const url = "/agences/" + encodeURIComponent(slug);
+  return {
+    ...metadata,
+    alternates: { canonical: url },
+    openGraph: { ...metadata, url },
     robots: { index: slug !== "exemple" },
   };
 }

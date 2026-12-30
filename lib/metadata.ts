@@ -12,6 +12,6 @@ export async function interfaceMetadata(path: string) {
       language === "en"
         ? "Calendar, bookings, deposits and vehicle inspections for car rental agencies."
         : "Planning, réservations, cautions et états des lieux pour les agences de location de voitures.",
-    ...(path.startsWith("/app") || path === "/trip" ? { robots: { index: false, follow: false } } : {}),
+    ...(path !== "/" ? { robots: { index: false, follow: false } } : {}),
   };
 }

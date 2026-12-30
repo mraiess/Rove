@@ -51,10 +51,11 @@ export async function workspace(
   await expireHolds(db, actor.agency);
   const settings = await settingsFor(db, actor.agency);
   const vehicles = await db.query(
-    `SELECT id,model,plate,picture,category,
-    (SELECT id FROM vehicle_photos p WHERE p.agency_id=v.agency_id AND p.vehicle_id=v.id) AS "photoId",
+    `SELECT v.id,model,plate,picture,category,
+    p.id AS "photoId",
     needs_clearance AS "needsClearance",return_revision AS "returnRevision"
-    FROM vehicles v WHERE agency_id=$1 ORDER BY position`,
+    FROM vehicles v LEFT JOIN vehicle_photos p ON p.agency_id=v.agency_id AND p.vehicle_id=v.id
+       WHERE v.agency_id=$1 ORDER BY v.position`,
     args,
   );
   const records = await staffRecords(db, actor, scope);

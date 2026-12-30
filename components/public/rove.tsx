@@ -23,7 +23,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { Brand, Thumb } from "../common";
+import { Brand, Thumb } from "../identity";
 import { post } from "@/lib/client";
 import "./rove.css";
 
@@ -179,7 +179,9 @@ function PlannerPreview() {
       </div>
       <div className="mini-body">
         <div className="mini-line">
-          <h2>{[tr("Planning de la flotte"), tr("Parc automobile"), tr("Suivi des cautions")][tab]}</h2>
+          <h2>
+            {[tr("Planning de la flotte"), tr("Parc automobile"), tr("Suivi des cautions")][tab]}
+          </h2>
           <div className="mini-date">
             <button
               aria-label={tr("Semaine précédente")}
@@ -272,7 +274,9 @@ function PlannerPreview() {
             </>
           ) : (
             <>
-              {tr("Aperçu interactif · Sélectionnez un véhicule pour voir un exemple de réservation.")}
+              {tr(
+                "Aperçu interactif · Sélectionnez un véhicule pour voir un exemple de réservation.",
+              )}
             </>
           )}
         </div>
@@ -304,18 +308,18 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
     }
   }
   const enter = connected ? (
-    <Link className="lp-main" href="/app">
+    <Link prefetch={false} className="lp-main" href="/app">
       {tr("Mon espace")} <ArrowRight />
     </Link>
   ) : (
-    <Link className="lp-main" href="/inscription">
+    <Link prefetch={false} className="lp-main" href="/inscription">
       {tr("Créer mon agence")} <ArrowRight />
     </Link>
   );
   return (
     <div className="rove-public">
       <header className="lp-bar lp-width">
-        <Link aria-label="Accueil Rove" href="/">
+        <Link prefetch={false} aria-label="Accueil Rove" href="/">
           <Brand />
         </Link>
         <nav
@@ -335,13 +339,13 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
               {tr(title)}
             </a>
           ))}
-          <Link className="lp-mobile" href={connected ? "/inscription" : "/login"}>
+          <Link prefetch={false} className="lp-mobile" href={connected ? "/inscription" : "/login"}>
             {connected ? tr("Créer une agence") : tr("Connexion")}
           </Link>
         </nav>
         <div className="lp-actions">
           <PreferencesBar />
-          <Link className="lp-login" href={connected ? "/inscription" : "/login"}>
+          <Link prefetch={false} className="lp-login" href={connected ? "/inscription" : "/login"}>
             {connected ? tr("Créer une agence") : tr("Connexion")}
           </Link>
           {enter}
@@ -359,7 +363,7 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
       <main>
         <section className="lp-hero">
           <div className="lp-scenery">
-            <Image src="/horizon.png" sizes="100vw" alt="" fill priority />
+            <Image src="/horizon.png" sizes="100vw" alt="" fill preload />
           </div>
           <div className="lp-intro">
             <h1>
@@ -422,7 +426,7 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
                   "Choisissez vos véhicules, vos photos et vos tarifs. Partagez un lien pour que vos clients puissent explorer votre catalogue et vous demander un devis.",
                 )}
               </p>
-              <Link href="/agences/exemple" className="lp-main">
+              <Link prefetch={false} href="/agences/exemple" className="lp-main">
                 {tr("Voir une vitrine")} <ArrowUpRight />
               </Link>
             </div>
@@ -467,12 +471,18 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
         </section>
       </main>
       <footer className="lp-width">
-        <Link href="/">
+        <Link prefetch={false} href="/">
           <Brand />
         </Link>
-        <Link href="/agences/exemple">{tr("Exemple de vitrine")}</Link>
-        <Link href="/login">{tr("Connexion")}</Link>
-        <Link href="/inscription">{tr("Créer une agence")}</Link>
+        <Link prefetch={false} href="/agences/exemple">
+          {tr("Exemple de vitrine")}
+        </Link>
+        <Link prefetch={false} href="/login">
+          {tr("Connexion")}
+        </Link>
+        <Link prefetch={false} href="/inscription">
+          {tr("Créer une agence")}
+        </Link>
       </footer>
     </div>
   );

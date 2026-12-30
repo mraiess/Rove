@@ -135,7 +135,7 @@
   mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent);
 }
 .lp-scenery img {
-  object-fit: fill;
+  object-fit: cover;
 }
 .lp-intro {
   text-align: center;
@@ -808,7 +808,7 @@
     top: 36px;
   }
   .lp-scenery img {
-    object-fit: fill;
+    object-fit: cover;
   }
   .mini-head .brand {
     display: none;

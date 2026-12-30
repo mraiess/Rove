@@ -59,9 +59,10 @@ export async function readEditor(db: PoolClient, actor: Actor): Promise<EditorDa
   ).rows[0];
   const cars = (
     await db.query(
-      `SELECT id,model,category,plate,picture,
-       (SELECT id FROM vehicle_photos p WHERE p.agency_id=v.agency_id AND p.vehicle_id=v.id) AS "photoId"
-       FROM vehicles v WHERE agency_id=$1 ORDER BY position`,
+      `SELECT v.id,model,category,plate,picture,
+       p.id AS "photoId"
+       FROM vehicles v LEFT JOIN vehicle_photos p ON p.agency_id=v.agency_id AND p.vehicle_id=v.id
+       WHERE v.agency_id=$1 ORDER BY v.position`,
       [actor.agency],
     )
   ).rows;

@@ -20,7 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { type Catalogue, type DisplayCar } from "@/lib/showcase";
-import { Thumb } from "../common";
+import { Thumb } from "../identity";
 import "./agency.css";
 
 const money = (n: number, c: string, locale: string) =>
@@ -226,7 +226,7 @@ export function AgencyPage({
           ) : (
             <>
               {tr("Exemple d’agence fictive")}{" "}
-              <Link href="/">
+              <Link prefetch={false} href="/">
                 {tr("Découvrir Rove")} <ArrowUpRight />
               </Link>
             </>
@@ -251,7 +251,7 @@ export function AgencyPage({
       <main id="accueil">
         <section className="agency-hero">
           <div className="road">
-            <Image src="/route.png" fill alt="" sizes="(max-width: 740px) 100vw, 65vw" priority />
+            <Image src="/route.png" fill alt="" sizes="(max-width: 740px) 100vw, 65vw" preload />
           </div>
           <div className="agency-width">
             <div className="agency-copy">
@@ -407,7 +407,9 @@ export function AgencyPage({
         <button className="agency-action" onClick={() => open()}>
           {tr("Nous contacter")} <ArrowUpRight />
         </button>
-        <Link href="/">{tr("Vitrine créée avec Rove")}</Link>
+        <Link prefetch={false} href="/">
+          {tr("Vitrine créée avec Rove")}
+        </Link>
       </footer>
       <dialog
         ref={dialog}

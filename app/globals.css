@@ -510,7 +510,7 @@ nav button[aria-current]::after {
   width: clamp(72px, 6.1vw, 100px);
   aspect-ratio: 1.5;
   flex: none;
-  background: url(/fleet.png) no-repeat;
+  background: url(/fleet.webp) no-repeat;
   background-size: 300% 300%;
   mix-blend-mode: multiply;
 }
