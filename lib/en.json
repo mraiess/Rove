@@ -85,8 +85,6 @@
   "Connexion": "Sign in",
   "Fermer le menu": "Close menu",
   "Ouvrir le menu": "Open menu",
-  "Votre agence de location,": "Your rental agency,",
-  "en un seul endroit.": "all in one place.",
   "Gérez votre flotte, vos réservations et vos cautions. Réalisez vos états des lieux en photos, du départ au retour.": "Manage your fleet, bookings and deposits. Document vehicle condition with photos at pickup and return.",
   "Ouverture…": "Opening…",
   "Essayer la démo": "Try the demo",
@@ -209,5 +207,7 @@
   "places": "seats",
   "juin": "June",
   "au": "to",
-  "/ jour": "/ day"
+  "/ jour": "/ day",
+  "Votre agence de location": "Your car rental agency,",
+  "de voitures en un coup d’œil.": "at a glance."
 }

@@ -848,5 +848,13 @@
   "Skip to content": "Aller au contenu",
   "Leave without saving your website changes?": "Quitter la vitrine sans enregistrer les modifications ?",
   "Replace the link and immediately disable the previous one?": "Remplacer le lien et désactiver immédiatement l’ancien ?",
-  "Disable this customer’s link immediately?": "Désactiver immédiatement le lien de ce client ?"
+  "Disable this customer’s link immediately?": "Désactiver immédiatement le lien de ce client ?",
+  "From pickup to return,": "Du départ au retour,",
+  "keep every car in sight.": "suivez chaque voiture.",
+  "Hide password": "Masquer la saisie",
+  "Show password": "Afficher la saisie",
+  "This page could not load": "Chargement impossible",
+  "404 · Page not found": "404 · Page introuvable",
+  "Try opening this page again.": "Réessayez dans un instant.",
+  "This address is incorrect or the page is no longer available.": "Cette adresse est incorrecte ou la page n’est plus disponible."
 }

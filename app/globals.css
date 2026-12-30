@@ -1833,16 +1833,25 @@ label.offer {
   font-variant-numeric: tabular-nums;
 }
 .skip-content {
- position:fixed;
- top:8px;
- left:8px;
- z-index:100;
- background:var(--panel);
- color:var(--purple-text);
- padding:12px 18px;
- border-radius:10px;
- transform:translateY(-150%);
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  background: var(--panel);
+  color: var(--purple-text);
+  padding: 12px 18px;
+  border-radius: 10px;
+  transform: translateY(-150%);
 }
-.skip-content:focus { transform:none }
-.toast { display:flex; align-items:center; gap:10px }
-.toast svg { color:#6bf1b7; flex-shrink:0 }
+.skip-content:focus {
+  transform: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toast svg {
+  color: #6bf1b7;
+  flex-shrink: 0;
+}

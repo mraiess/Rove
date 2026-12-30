@@ -233,6 +233,9 @@ export function AgencyPage({
           )}
         </div>
       )}
+      <button className="skip-content" onClick={() => document.getElementById("accueil")?.focus()}>
+        {tr("Skip to content")}
+      </button>
       <header className="agency-bar agency-width">
         <a className="agency-wordmark" href="#accueil">
           <span>{initials}</span>
@@ -248,7 +251,7 @@ export function AgencyPage({
           Contact
         </button>
       </header>
-      <main id="accueil">
+      <main id="accueil" tabIndex={-1}>
         <section className="agency-hero">
           <div className="road">
             <Image src="/route.png" fill alt="" sizes="(max-width: 740px) 100vw, 65vw" preload />

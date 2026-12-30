@@ -1,4 +1,5 @@
 "use client";
+import { Skeleton } from "@/components/journey";
 import { useText, PreferencesBar } from "@/components/appearance";
 
 import { useState, useSyncExternalStore, type FormEvent } from "react";
@@ -40,7 +41,7 @@ export default function TripPage() {
         <div className="access-box">
           <Brand />
           {token === null ? (
-            <p role="status">{tr("Opening your trip…")}</p>
+            <Skeleton />
           ) : (
             <>
               <h1>{tr("Trip link missing")}</h1>

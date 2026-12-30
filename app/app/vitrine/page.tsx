@@ -1,4 +1,5 @@
 "use client";
+import { Skeleton } from "@/components/journey";
 import { useText, PreferencesBar } from "@/components/appearance";
 
 import Image from "next/image";
@@ -49,6 +50,7 @@ export default function Page() {
   return (
     <main lang={tr.locale} className="access">
       <PreferencesBar />
+      <span className="journey-line" aria-hidden />
       <h1>{tr("Vitrine de l’agence")}</h1>
       {error ? (
         <>
@@ -58,7 +60,7 @@ export default function Page() {
           </Link>
         </>
       ) : (
-        <p role="status">{tr("Ouverture…")}</p>
+        <Skeleton />
       )}
     </main>
   );
@@ -232,6 +234,7 @@ function Editor({ data }: { data: EditorData }) {
           {tr("Aperçu")}
         </button>
       </div>
+      <span className="journey-line" aria-hidden />
       <h1>{tr("Vitrine de l’agence")}</h1>
       <p>
         {tr(

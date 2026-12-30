@@ -4,7 +4,7 @@ import { useText, PreferencesBar } from "@/components/appearance";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -289,6 +289,7 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
   const tr = useText();
 
   const router = useRouter();
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [menu, toggle] = useState(false);
   const [busy, wait] = useState(false);
   const [error, warn] = useState(false);
@@ -296,6 +297,28 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
     const hash = location.hash;
     if (hash.startsWith("#invite=") || hash === "#overview") location.replace("/app" + hash);
   }, []);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        toggle(false);
+        menuButton.current?.focus();
+      }
+    };
+    const outside = (event: Event) => {
+      if (event.target instanceof Element && !event.target.closest("#sections,.lp-menu"))
+        toggle(false);
+    };
+    document.getElementById("sections")?.querySelector("a")?.focus();
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [menu]);
   async function tryDemo() {
     wait(true);
     warn(false);
@@ -318,6 +341,9 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
   );
   return (
     <div className="rove-public">
+      <button className="skip-content" onClick={() => document.querySelector("main")?.focus()}>
+        {tr("Skip to content")}
+      </button>
       <header className="lp-bar lp-width">
         <Link prefetch={false} aria-label="Accueil Rove" href="/">
           <Brand />
@@ -326,9 +352,6 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
           aria-label={tr("Navigation principale")}
           id="sections"
           className={menu ? "expanded" : ""}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") toggle(false);
-          }}
         >
           {[
             ["fonctionnalites", "Fonctionnalités"],
@@ -350,6 +373,7 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
           </Link>
           {enter}
           <button
+            ref={menuButton}
             className="lp-menu"
             aria-label={menu ? tr("Fermer le menu") : tr("Ouvrir le menu")}
             aria-expanded={menu}
@@ -360,16 +384,16 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
           </button>
         </div>
       </header>
-      <main>
+      <main tabIndex={-1}>
         <section className="lp-hero">
           <div className="lp-scenery">
             <Image src="/horizon.png" sizes="100vw" alt="" fill preload />
           </div>
           <div className="lp-intro">
+            <span className="journey-line" aria-hidden />
             <h1>
-              {tr("Votre agence de location,")}
-              <br />
-              <em>{tr("en un seul endroit.")}</em>
+              {tr("Votre agence de location")} <br />
+              <em>{tr("de voitures en un coup d’œil.")}</em>
             </h1>
             <p>
               {tr(

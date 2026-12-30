@@ -5,6 +5,7 @@ import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import "./desk.css";
 import "./appearance.css";
+import "./journey.css";
 import type { ReactNode } from "react";
 
 export async function generateMetadata() {

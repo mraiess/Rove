@@ -1,4 +1,5 @@
 "use client";
+import { Skeleton } from "@/components/journey";
 import { useText, PreferencesBar } from "@/components/appearance";
 
 import Link from "next/link";
@@ -109,6 +110,7 @@ export default function Home() {
     return (
       <main className="access">
         <Brand />
+        {!error && <Skeleton />}
         {error && (
           <>
             <p role="alert">{tr(error)}</p>
