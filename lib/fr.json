@@ -844,5 +844,9 @@
   "Copy ready. The public photo is independent of the fleet photo.": "Copie prête. La photo publique sera indépendante de celle de la flotte.",
   "This photo is unavailable. Reopen the editor to see the current fleet.": "Photo indisponible. Rouvrez l’éditeur pour actualiser la flotte.",
   "remove": "Retrait",
-  "replace": "Remplacement"
+  "replace": "Remplacement",
+  "Skip to content": "Aller au contenu",
+  "Leave without saving your website changes?": "Quitter la vitrine sans enregistrer les modifications ?",
+  "Replace the link and immediately disable the previous one?": "Remplacer le lien et désactiver immédiatement l’ancien ?",
+  "Disable this customer’s link immediately?": "Désactiver immédiatement le lien de ce client ?"
 }

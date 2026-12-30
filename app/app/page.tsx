@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Camera,
+  CircleCheck,
   ShieldCheck,
   LayoutDashboard,
   Wallet,
@@ -46,6 +47,14 @@ const navigation = {
   Team: Users,
 };
 type View = keyof typeof navigation;
+function deskView(owner: boolean): View {
+  const requested = location.hash.slice(1).toLowerCase();
+  return (
+    (Object.keys(navigation) as View[]).find(
+      (key) => key.toLowerCase() === requested && (owner || key !== "Team"),
+    ) ?? "Calendar"
+  );
+}
 const titles = {
   manifest: "Schedule details",
   drafts: "Inspection drafts",
@@ -127,7 +136,7 @@ function Desk({ initial }: { initial: Workspace }) {
     duration === 1 ? today : today.minus({ days: 2 }),
   );
   const [error, setError] = useState("");
-  const [view, setView] = useState<View>(location.hash === "#overview" ? "Overview" : "Calendar");
+  const [view, setView] = useState<View>(() => deskView(owner));
   const [fleetRevision, resetFleet] = useState(0);
   const [fleetState, setFleetState] = useState<FleetState | "">("");
   const [depositCurrency, setDepositCurrency] = useState("");
@@ -136,25 +145,15 @@ function Desk({ initial }: { initial: Workspace }) {
     setDepositCurrency("");
     setView(next);
     setError("");
-    history.replaceState(
-      null,
-      "",
-      location.pathname + location.search + (next === "Overview" ? "#overview" : ""),
-    );
+    if (next !== view)
+      history.pushState(
+        null,
+        "",
+        location.pathname + location.search + (next === "Calendar" ? "" : "#" + next.toLowerCase()),
+      );
     window.scrollTo(0, 0);
   }
   const [panel, setPanel] = useState<Panel | null>(null);
-  useEffect(() => {
-    function followLink() {
-      if (!panel && (location.hash === "#overview" || location.hash === "")) {
-        setView(location.hash ? "Overview" : "Calendar");
-        setError("");
-        window.scrollTo(0, 0);
-      }
-    }
-    window.addEventListener("hashchange", followLink);
-    return () => window.removeEventListener("hashchange", followLink);
-  }, [panel]);
   const local = useInspectionDrafts(actor.id, panel?.kind);
   const draftCount = local.drafts?.length ?? 0;
   const [notice, setNotice] = useState("");
@@ -189,6 +188,34 @@ function Desk({ initial }: { initial: Workspace }) {
     setPanel(panel);
   }
   useEffect(() => {
+    function followLink() {
+      if (location.hash.startsWith("#invite=")) return location.reload();
+      setView(deskView(owner));
+      setFleetState("");
+      setDepositCurrency("");
+      setError("");
+      if (!busy) {
+        focus.current = undefined;
+        setPanel(null);
+      }
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", followLink);
+    return () => window.removeEventListener("hashchange", followLink);
+  }, [owner, busy]);
+  const automaticRange = useRef(true);
+  useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 850px)");
+    function resize() {
+      if (!automaticRange.current) return;
+      const next = narrow.matches ? 1 : 7;
+      setStart((day) => day.plus({ days: (duration === 7 ? 2 : 0) - (next === 7 ? 2 : 0) }));
+      setDuration(next);
+    }
+    narrow.addEventListener("change", resize);
+    return () => narrow.removeEventListener("change", resize);
+  }, [duration]);
+  useEffect(() => {
     const timer = window.setInterval(refresh, 20000);
     window.addEventListener("focus", refresh);
     window.addEventListener("online", refresh);
@@ -204,8 +231,10 @@ function Desk({ initial }: { initial: Workspace }) {
     return () => clearTimeout(timer);
   }, [notice]);
 
+  const sending = useRef(false);
   const commit: Commit = async (action, input, photo) => {
-    if (busy) return null;
+    if (sending.current) return null;
+    sending.current = true;
     setBusy(true);
     setError("");
     const body = action === "account" ? crypto.randomUUID() : JSON.stringify([action, input]);
@@ -225,6 +254,7 @@ function Desk({ initial }: { initial: Workspace }) {
       await refresh();
       return null;
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };
@@ -264,6 +294,9 @@ function Desk({ initial }: { initial: Workspace }) {
 
   return (
     <>
+      <button className="skip-content" onClick={() => document.querySelector("main")?.focus()}>
+        {tr("Skip to content")}
+      </button>
       <header className="top">
         <div className="wrap bar-inner">
           <Brand />
@@ -318,7 +351,7 @@ function Desk({ initial }: { initial: Workspace }) {
           </div>
         </div>
       </header>
-      <main className="wrap page">
+      <main tabIndex={-1} className="wrap page" key={view}>
         {offline && (
           <p role="alert" className="error">
             {tr("Connection interrupted. The schedule may be out of date.")}{" "}
@@ -383,7 +416,10 @@ function Desk({ initial }: { initial: Workspace }) {
             key={fleetRevision}
             {...views}
             duration={duration}
-            setDuration={setDuration}
+            setDuration={(next) => {
+              automaticRange.current = false;
+              setDuration(next);
+            }}
             start={start}
             setStart={setStart}
           />
@@ -395,6 +431,7 @@ function Desk({ initial }: { initial: Workspace }) {
       </main>
       {notice && (
         <div className="toast" role="status">
+          <CircleCheck aria-hidden />
           {notice}
         </div>
       )}

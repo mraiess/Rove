@@ -82,7 +82,18 @@ function Editor({ data }: { data: EditorData }) {
   );
   const { cars, actor } = data;
   const link = "/agences/" + site.slug;
+  const [dirty, markDirty] = useState(false);
+  useEffect(() => {
+    if (!dirty) return;
+    const leave = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener("beforeunload", leave);
+    return () => window.removeEventListener("beforeunload", leave);
+  }, [dirty]);
   const update = (patch: Partial<Site>) => {
+    markDirty(true);
     setSite((current) => ({ ...current, ...patch }));
     warn("");
     notify("");
@@ -111,6 +122,7 @@ function Editor({ data }: { data: EditorData }) {
         crypto.randomUUID(),
         actor,
       );
+      if (action !== "withdraw") markDirty(false);
       setSite({ ...site, published: action === "publish", revision: revision + 1 });
       notify(
         action === "publish"
@@ -197,7 +209,13 @@ function Editor({ data }: { data: EditorData }) {
     <main lang={tr.locale} className="site-editor">
       <div className="editor-top">
         <PreferencesBar />
-        <Link href="/app#overview">
+        <Link
+          href="/app#overview"
+          onNavigate={(event) => {
+            if (dirty && !window.confirm(tr("Leave without saving your website changes?")))
+              event.preventDefault();
+          }}
+        >
           <ArrowLeft />
           {tr("Retour au bureau")}
         </Link>
