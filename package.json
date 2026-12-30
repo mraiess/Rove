@@ -1,0 +1,55 @@
+{
+  "name": "rove-rental-desk",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3300",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 3300",
+    "setup": "node scripts/setup.mjs",
+    "migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "browser": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "profile": "tsx --env-file-if-exists=.env scripts/profile-workspace.ts",
+    "rehearse": "tsx --env-file-if-exists=.env scripts/rehearse.ts",
+    "verify": "npm run check && npm run browser && npm run rehearse && npm run restore-check",
+    "backup": "tsx --env-file-if-exists=.env scripts/recovery.ts backup",
+    "restore-check": "tsx --env-file-if-exists=.env scripts/recovery.ts drill"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "@node-rs/argon2": "^2.0.2",
+    "csv-parse": "^7.0.3",
+    "idb-keyval": "^6.3.0",
+    "iron-session": "^8.0.4",
+    "lucide-react": "^0.577.0",
+    "luxon": "^3.7.2",
+    "moment-timezone": "^0.6.6",
+    "next": "^16.2.0",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.58.0",
+    "@types/luxon": "^3.7.1",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "^16.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  }
+}

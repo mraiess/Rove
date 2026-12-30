@@ -1,0 +1,231 @@
+.site-editor {
+  width: min(92%, 880px);
+  margin: 0 auto;
+  padding: 26px 0 60px;
+  overflow-wrap: anywhere;
+}
+.editor-top,
+.editor-top a,
+.editor-state,
+.publish-row,
+.editor-photo,
+.editor-state a,
+.editor-photo button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.editor-top {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.site-editor a,
+.editor-photo label {
+  color: var(--focus);
+  font-weight: 650;
+}
+.site-editor h1 {
+  margin-bottom: 8px;
+}
+.site-editor p:not(.error) {
+  color: var(--muted);
+  font-size: 15px;
+}
+.editor-state,
+.publish-row {
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+.editor-state {
+  background: var(--pale);
+  border: 1px solid var(--lilac);
+}
+.editor-state > div,
+.publish-row p {
+  margin-right: auto;
+}
+.editor-state > svg {
+  color: var(--focus);
+  width: 25px;
+  height: 25px;
+}
+.editor-state a {
+  gap: 3px;
+}
+.editor-state button,
+.editor-top button,
+.publish-row button {
+  min-height: 44px;
+}
+.site-editor fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.site-editor .surface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 26px;
+}
+.site-editor .surface h2 {
+  font-size: 21px;
+}
+.editor-fields,
+.offer-fields {
+  display: grid;
+  gap: 16px 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.site-editor textarea {
+  resize: vertical;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+  font-weight: 470;
+}
+.site-editor label {
+  min-width: 0;
+}
+.site-editor input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  accent-color: var(--purple);
+  flex: none;
+}
+.site-editor input,
+.site-editor select {
+  min-width: 0;
+}
+.site-editor input[readonly] {
+  background: var(--soft);
+}
+.service-list {
+  gap: 0 12px;
+}
+.editor-car > label,
+.service-list label,
+.editor-photo label {
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 14px;
+  gap: 10px;
+}
+.editor-car {
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+}
+.editor-car .thumb,
+.editor-car img {
+  width: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.editor-car > label {
+  font-size: 16px;
+}
+.offer-fields {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(80px, 0.55fr);
+  margin: 14px 0 6px;
+}
+.editor-photo {
+  flex-wrap: wrap;
+}
+.editor-photo label {
+  position: relative;
+}
+.editor-photo label:focus-within {
+  outline: 2px solid var(--purple);
+}
+.editor-photo input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.publish-row {
+  position: sticky;
+  bottom: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 28px #1c214526;
+  z-index: 1;
+}
+.publish-row p:empty {
+  display: none;
+}
+.publish-row {
+  justify-content: flex-end;
+}
+@media (max-width: 620px) {
+  .editor-fields,
+  .offer-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .site-editor .surface,
+  .editor-state {
+    padding: 16px;
+  }
+  .site-editor h1 {
+    font-size: 26px;
+  }
+  .publish-row {
+    padding: 10px;
+    gap: 6px;
+  }
+  .publish-row button {
+    flex: 1;
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .site-editor input,
+  .site-editor select {
+    font-size: 16px;
+  }
+  .publish-row p:not(:empty) {
+    width: 100%;
+  }
+  .editor-car .thumb,
+  .editor-car img {
+    width: 52px;
+  }
+}
+@media (max-height: 550px) {
+  .publish-row {
+    position: static;
+  }
+}
+
+.site-editor :is(input, textarea, select) {
+  scroll-margin-bottom: 135px;
+}
+
+.fleet-public-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  margin: 12px 0;
+}
+.fleet-public-copy button {
+  text-align: left;
+  min-height: 36px;
+}
+.fleet-public-copy img {
+  flex-shrink: 0;
+}
