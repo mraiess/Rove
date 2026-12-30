@@ -267,3 +267,18 @@ a:is(.lp-main, .agency-action):active {
     }
   }
 }
+.field-hint {
+  color: var(--red-text);
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: start;
+}
+:is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--red-text);
+}
+.secret-field .reveal-secret {
+  top: 26px;
+  bottom: auto;
+}

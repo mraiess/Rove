@@ -856,5 +856,13 @@
   "This page could not load": "Chargement impossible",
   "404 · Page not found": "404 · Page introuvable",
   "Try opening this page again.": "Réessayez dans un instant.",
-  "This address is incorrect or the page is no longer available.": "Cette adresse est incorrecte ou la page n’est plus disponible."
+  "This address is incorrect or the page is no longer available.": "Cette adresse est incorrecte ou la page n’est plus disponible.",
+  "Complete this field.": "Renseignez ce champ.",
+  "Use an address like name@example.com.": "Utilisez une adresse comme nom@exemple.fr.",
+  "Minimum characters": "Nombre minimum de caractères",
+  "Maximum characters": "Nombre maximum de caractères",
+  "Minimum value": "Valeur minimale",
+  "Maximum value": "Valeur maximale",
+  "Check the value and the allowed increments.": "Vérifiez la valeur et les intervalles autorisés.",
+  "Check the format of this field.": "Vérifiez le format de ce champ."
 }
