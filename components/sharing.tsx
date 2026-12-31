@@ -13,6 +13,11 @@ export function Sharing({ b, commit, busy, data }: ActionProps & ViewProps & { b
   const fmt = (time: string) =>
     localTime(time, data.actor.zone).setLocale(tr.locale).toFormat("d LLL yyyy, HH:mm");
   async function issue() {
+    if (
+      b.linkExpiry &&
+      !window.confirm(tr("Replace the link and immediately disable the previous one?"))
+    )
+      return;
     const result = await commit("share", { id: b.id, revision: b.revision });
     if (result?.token && result.code) {
       setCopied(false);
@@ -66,7 +71,9 @@ export function Sharing({ b, commit, busy, data }: ActionProps & ViewProps & { b
       {b.linkExpiry && (
         <small>
           {tr("Access expires")}{" "}
-          {localTime(b.linkExpiry, data.actor.zone).setLocale(tr.locale).toFormat("d MMM yyyy, HH:mm")}
+          {localTime(b.linkExpiry, data.actor.zone)
+            .setLocale(tr.locale)
+            .toFormat("d MMM yyyy, HH:mm")}
         </small>
       )}
       {!link && (
@@ -87,6 +94,7 @@ export function Sharing({ b, commit, busy, data }: ActionProps & ViewProps & { b
           className="link red"
           disabled={busy}
           onClick={async () => {
+            if (!window.confirm(tr("Disable this customer’s link immediately?"))) return;
             if (await commit("unshare", { id: b.id, revision: b.revision })) setLink(undefined);
           }}
         >
@@ -113,7 +121,8 @@ export function Sharing({ b, commit, busy, data }: ActionProps & ViewProps & { b
             {r.desired && (
               <>
                 <strong>
-                  {r.change === "extension" ? tr("Later return") : tr("Later pickup")} · {fmt(r.desired)}
+                  {r.change === "extension" ? tr("Later return") : tr("Later pickup")} ·{" "}
+                  {fmt(r.desired)}
                 </strong>
                 {!r.decision && (
                   <small>

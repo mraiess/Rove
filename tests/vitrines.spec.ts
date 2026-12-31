@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, observe } from "./observe";
 import { AxeBuilder } from "@axe-core/playwright";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
@@ -8,7 +8,9 @@ const accessible = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
-  expect.soft(violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary])).toEqual([]);
+  expect
+    .soft(violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]))
+    .toEqual([]);
 };
 test("the public home and interactive planning do not start a session, then French signup opens the desk", async ({
   page,
@@ -80,6 +82,7 @@ test("owner saves a draft, previews, publishes and withdraws its dedicated catal
   page.setDefaultTimeout(9000);
   const outsider = await browser.newContext();
   const guest = await outsider.newPage();
+  await observe(guest);
   const slug = "vitrine-" + randomUUID();
   const address = "/agences/" + slug;
   await page.goto("/");
@@ -94,7 +97,9 @@ test("owner saves a draft, previews, publishes and withdraws its dedicated catal
   await page.getByRole("checkbox", { name: /Volkswagen Golf/ }).check();
   await page.getByLabel(/Tarif \/ jour/).fill("355.25");
   await page.getByLabel("Boîte").selectOption("Automatique");
-  const file = await sharp({ create: { width: 200, height: 100, channels: 3, background: "#4e33cb" } })
+  const file = await sharp({
+    create: { width: 200, height: 100, channels: 3, background: "#4e33cb" },
+  })
     .png()
     .toBuffer();
   await page
@@ -104,6 +109,7 @@ test("owner saves a draft, previews, publishes and withdraws its dedicated catal
   await click(page, "Enregistrer le brouillon");
   await expect(page.getByText("Brouillon enregistré.")).toBeVisible();
   expect((await guest.request.get(address)).status()).toBe(404);
+  expect(await (await guest.request.get("/sitemap.xml")).text()).not.toContain(address);
   expect((await guest.request.get("/api/v1/site")).status()).toBe(401);
   await page.reload();
   await expect(page.getByLabel("Adresse de la page")).toHaveValue(slug);
@@ -114,7 +120,9 @@ test("owner saves a draft, previews, publishes and withdraws its dedicated catal
   await click(page, "Publier la vitrine");
   await click(page, "Confirmer la publication");
   await expect(page.locator(".editor-state a")).toHaveAttribute("href", address);
+  expect(await (await guest.request.get("/sitemap.xml")).text()).toContain(address);
   const response = await guest.goto(address);
+  await expect(guest.locator('link[rel="canonical"]')).toHaveAttribute("href", guest.url());
   const html = await response!.text();
   expect(html).not.toMatch(
     /12458 A 6|Youssef Amrani|Dacia Duster|Amine Karim|inspection_photos|agency_id|catalogue-image\?id=/,
@@ -129,6 +137,7 @@ test("owner saves a draft, previews, publishes and withdraws its dedicated catal
   await click(page, "Confirmer le retrait");
   await expect(page.getByText("Hors ligne", { exact: true })).toBeVisible();
   expect((await guest.reload())?.status()).toBe(404);
+  expect(await (await guest.request.get("/sitemap.xml")).text()).not.toContain(address);
   expect((await guest.request.get(photo)).status()).toBe(404);
   await outsider.close();
 });

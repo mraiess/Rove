@@ -31,6 +31,10 @@ Anyone can read the Rove home page and published catalogues. Reading either page
 
 Check every free-text field and image before publication. Only use images approved for public use, with no legible plates, people or documents. Catalogue files are re-encoded separately. Withdrawal blocks subsequent page and photo requests. It cannot recall copies already saved by visitors.
 
+Registration and invitation acceptance each allow ten attempts per normalized email over ten minutes after the account fields pass validation. These counters use separate prefixes and an email digest. A blocked attempt returns 429. These limits are local to each email. Traffic limits across accounts still belong at the hosting boundary.
+
+The browser policy denies framing, object embedding, off-site form submissions, microphone use and geolocation. Camera permission remains available to this origin for inspections. Review any future media or hosting integration against [the header configuration](next.config.ts). Uploaded files still require authorization and image processing on the server.
+
 ## Visibility and operational limits
 
 Staff can see active teammate names and IDs. Only the owner sees the employee email list, invites and agency activity feed. An employee can take an unassigned handover and release their own. The owner can reassign any task. Allocation coordinates work. It does not restrict which active employee may complete a handover.

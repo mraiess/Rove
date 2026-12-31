@@ -1,8 +1,8 @@
-import Image from "next/image";
-import { useState } from "react";
+import { Thumb } from "./identity";
+export { Brand, Thumb } from "./identity";
 import { useText } from "@/components/appearance";
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
-import { CarFront, ChevronRight, X } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import type { Booking, Result, Status, Vehicle } from "@/lib/types";
 import { display, balances } from "@/lib/money";
 import { localTime, statuses } from "@/lib/types";
@@ -40,49 +40,6 @@ export type Panel =
         | "search";
     };
 
-export function Brand() {
-  return (
-    <div className="brand">
-      <span className="logo" aria-hidden>
-        <i />
-        <i />
-        <i />
-      </span>
-      Rove
-    </div>
-  );
-}
-
-export function Thumb({
-  vehicle,
-}: {
-  vehicle: Pick<Vehicle, "picture"> & { photoId?: string | null; catalogueImage?: string | null };
-}) {
-  const src = vehicle.photoId
-    ? "/api/v1/vehicle-photo?size=thumb&id=" + vehicle.photoId
-    : vehicle.catalogueImage;
-  const [failed, setFailed] = useState<string>();
-  if (src && failed !== src)
-    return (
-      <span className="thumb fleet-thumb" aria-hidden>
-        <Image src={src} unoptimized alt="" width={150} height={100} onError={() => setFailed(src)} />
-      </span>
-    );
-  const index = vehicle.picture;
-  if (index === null)
-    return (
-      <span className="thumb placeholder">
-        <CarFront size={32} />
-      </span>
-    );
-  return (
-    <span
-      aria-hidden
-      className="thumb"
-      style={{ backgroundPosition: (index % 3) * 50 + "% " + Math.floor(index / 3) * 50 + "%" }}
-    />
-  );
-}
 export function CarName({ vehicle, showThumb = true }: { vehicle: Vehicle; showThumb?: boolean }) {
   return (
     <>

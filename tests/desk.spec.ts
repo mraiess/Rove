@@ -1,5 +1,5 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, observe } from "./observe";
 import { randomUUID } from "node:crypto";
 
 // Run the original rental workflows in English, including separate customer browsers.
@@ -74,12 +74,17 @@ test("owner creates an agency, invites two employees and resolves a real overlap
     const url = await page.getByLabel("Invitation link").inputValue();
     await click(page, "Close");
     const employee = await browser.newPage();
+    await observe(employee);
     employees.push(employee);
     await employee.goto(url);
     await employee.getByLabel("Your name").fill(name);
     await loginFields(employee, email, password);
     await click(employee, "Join your team");
     await checkCalendar(employee);
+    await employee.goto("/app#team");
+    await employee.reload();
+    await checkCalendar(employee);
+    expect((await employee.request.get("/api/v1/site")).status()).toBe(403);
     await expect(employee.getByRole("button", { name: "Team" })).toHaveCount(0);
     await click(employee, "New booking");
     await employee.getByLabel("Customer name").fill(name + " customer");
@@ -95,7 +100,7 @@ test("owner creates an agency, invites two employees and resolves a real overlap
   await expect(conflict.getByText(/This car is already reserved/)).toBeVisible();
   await expect(conflict.getByLabel("Customer name")).toHaveValue(/customer/);
   await page.reload();
-  await checkCalendar(page);
+  await expect(page.locator(".top nav [aria-current]")).toHaveText("Team");
   await click(page, "Bookings");
   await expect(page.locator(".list-row")).toHaveCount(1);
   await page.locator(".list-row").click();
@@ -115,7 +120,9 @@ test("owner creates an agency, invites two employees and resolves a real overlap
     .getByRole("button", { name: "Revoke access" })
     .click();
   await expect(page.getByText("First", { exact: true })).toHaveCount(0);
-  expect((await employees[0].request.get("http://127.0.0.1:3310/api/v1/workspace")).status()).toBe(401);
+  expect((await employees[0].request.get("http://127.0.0.1:3310/api/v1/workspace")).status()).toBe(
+    401,
+  );
   await click(page, "Bookings");
   await page.locator(".list-row").click();
   await expect(page.getByRole("combobox", { name: "Pickup assigned to" })).toHaveValue("");
@@ -196,6 +203,7 @@ test("a customer's code opens only their quote, accepts it and shows manual sett
   const url = await page.getByLabel("Trip link").inputValue();
   const code = await page.locator(".access-code").innerText();
   const customer = await browser.newPage({ viewport: { width: 390, height: 840 } });
+  await observe(customer);
   customer.setDefaultTimeout(7500);
   await customer.goto(url);
   await customer.getByLabel("Access code").fill(code);
@@ -240,12 +248,15 @@ test("a customer's code opens only their quote, accepts it and shows manual sett
   await expect(customer.getByText("Yes, until 11 am.")).toBeVisible();
   await expect(customer.getByText("Retention approved")).toBeVisible();
   await expect(customer.getByText(/-05 · For #.+-04/)).toBeVisible();
-  expect(await customer.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await customer.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+    true,
+  );
   await click(page, "Close");
   await expect(page.getByRole("heading", { name: "Owner review (0)" })).toBeVisible();
   await click(page, "Bookings");
   await page.getByRole("button", { name: /Travel example/ }).click();
   await click(page, "Customer trip");
+  page.once("dialog", (d) => d.accept());
   await click(page, "Revoke customer access");
   await expect(page.getByText("Create private link")).toBeVisible();
   await click(customer, "Refresh");
@@ -322,6 +333,7 @@ test("a phone resumes an interrupted inspection and the private trip gets a pair
   const url = await page.getByLabel("Trip link").inputValue();
   const code = await page.locator(".access-code").innerText();
   const customer = await browser.newPage();
+  await observe(customer);
   await customer.goto(url);
   await customer.getByLabel("Access code").fill(code);
   await click(customer, "View trip");
@@ -467,7 +479,15 @@ test("owner defaults reach the next booking and guard the calendar until cleanin
 test("automated accessibility checks on the desk and the booking form", async ({ page }) => {
   test.setTimeout(90000);
   await openDemo(page);
-  for (const name of ["Overview", "Fleet", "Bookings", "Team", "Deposits", "Calendar", "New booking"]) {
+  for (const name of [
+    "Overview",
+    "Fleet",
+    "Bookings",
+    "Team",
+    "Deposits",
+    "Calendar",
+    "New booking",
+  ]) {
     await click(page, name);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -510,6 +530,7 @@ test("a customer compares a quote on a phone and books the second vehicle with i
   await click(page, "Customer trip");
   await click(page, "Create private link");
   const customer = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  await observe(customer);
   customer.setDefaultTimeout(8000);
   await customer.goto(await page.getByLabel("Trip link").inputValue());
   await customer.getByLabel("Access code").fill(await page.locator(".access-code").innerText());
@@ -519,7 +540,9 @@ test("a customer compares a quote on a phone and books the second vehicle with i
   await customer.getByRole("radio", { name: /Dacia Duster/ }).check();
   await expect(customer.getByText("Extra driver included.")).toBeVisible();
   await expect(customer.getByText("Terminal 3, ground floor")).toBeVisible();
-  expect(await customer.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  expect(
+    await customer.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).toBeTruthy();
   await click(customer, "Accept terms and book");
   await expect(customer.getByText("Confirmed", { exact: true })).toBeVisible();
   await expect(customer.getByRole("heading", { name: "Dacia Duster" })).toBeVisible();
@@ -552,6 +575,7 @@ test("a customer saves pickup directions and gets an approved later pickup", asy
   const code = await page.locator(".access-code").innerText();
   const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
   const customer = await ctx.newPage();
+  await observe(customer);
   customer.setDefaultTimeout(8500);
   await customer.goto(await page.getByLabel("Trip link").inputValue());
   await customer.getByLabel("Access code").fill(code);
@@ -620,7 +644,9 @@ test("return clearance leaves the deposit in the settlement queue until its refu
   await click(page, "Close");
   await expect(page.getByRole("heading", { name: "To settle (0)" })).toBeVisible();
   await click(page, "Overview");
-  await expect(page.getByRole("button", { name: /Youssef Amrani.*Deposit to settle/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Youssef Amrani.*Deposit to settle/ })).toHaveCount(
+    0,
+  );
 });
 
 test("a local draft can be discarded without removing an uploaded angle or leaking to another account", async ({
@@ -709,11 +735,20 @@ test("mobile staff can page through earlier bookings, search them and revisit a 
       start: "2044-03-01T12:00:00Z",
       end: "2044-03-02T12:00:00Z",
       status: "confirmed",
-      terms: { currency: "GBP", rental: 40000, deposit: 150000, advance: 0, conditions: "Test terms" },
+      terms: {
+        currency: "GBP",
+        rental: 40000,
+        deposit: 150000,
+        advance: 0,
+        conditions: "Test terms",
+      },
     });
     await send("transition", { id, revision: 1, action: "cancel" });
   }
-  const invalid = await page.request.post("/api/v1/history", { data: { before: "invalid" }, headers });
+  const invalid = await page.request.post("/api/v1/history", {
+    data: { before: "invalid" },
+    headers,
+  });
   expect(invalid.status()).toBe(422);
   const switched = await page.request.post("/api/v1/history", {
     data: { before: "9999" },
@@ -745,6 +780,7 @@ test("mobile staff can page through earlier bookings, search them and revisit a 
   await click(page, "Customer trip");
   await click(page, "Create private link");
   await expect(page.getByText(/Access expires/)).toBeVisible();
+  page.once("dialog", (d) => d.accept());
   await click(page, "Revoke customer access");
   await expect(page.getByRole("button", { name: "Create private link" })).toBeVisible();
   await click(page, "Close");
@@ -777,6 +813,7 @@ test("account controls end other sessions, rotate the password and recover once 
   await click(page, "Create agency");
   await checkCalendar(page);
   const second = await browser.newPage();
+  await observe(second);
   await openDemo(second);
   await signOut(second);
   async function loginSecond(password: string) {
@@ -818,7 +855,9 @@ test("account controls end other sessions, rotate the password and recover once 
   const saved = page.locator(".recovery-code");
   await expect(saved).toHaveText(/^[A-F0-9]{5}(-[A-F0-9]{5}){7}$/);
   const code = (await saved.textContent())!;
-  expect(await page.getByRole("dialog").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+  expect(
+    await page.getByRole("dialog").evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBeTruthy();
   await click(page, "I saved the code");
   await signOut(page);
   await click(page, "Use a recovery code");
@@ -859,6 +898,7 @@ test("a shared phone locks a trip, clears private state on a second link and res
   const a = await share(/Youssef Amrani/);
   const b = await share(/Sofia Rossi/);
   const phone = await browser.newPage({ viewport: { width: 320, height: 760 } });
+  await observe(phone);
   const response = await phone.goto(a.url);
   expect(response?.headers()["referrer-policy"]).toBe("no-referrer");
   async function unlock(code: string) {
@@ -892,11 +932,11 @@ test("a shared phone locks a trip, clears private state on a second link and res
   await phone.goto(a.url);
   await unlock(a.code);
   await page.reload();
-  await checkCalendar(page);
-  await click(page, "Bookings");
+  await expect(page.locator(".top nav [aria-current]")).toHaveText("Bookings");
   await page.getByRole("button", { name: /Sofia Rossi/ }).click();
   await click(page, "Customer trip");
   await expect(page.getByText(/Access paused/)).toBeVisible();
+  page.once("dialog", (d) => d.accept());
   await click(page, "Replace link");
   const url = await page.getByLabel("Trip link").inputValue();
   const code = await page.locator(".access-code").innerText();
@@ -993,7 +1033,9 @@ test("finder carries times and car through booking and a repeat guest starts fre
   await modal.getByLabel("Refundable deposit").fill("200");
   await click(page, "Confirm booking");
   await expect(modal).toHaveCount(0);
-  await expect(page.locator(".matches").getByRole("button", { name: /Volkswagen Golf/ })).toHaveCount(0);
+  await expect(page.locator(".matches").getByRole("button", { name: /Volkswagen Golf/ })).toHaveCount(
+    0,
+  );
   await click(page, "Bookings");
   const guest = page.getByRole("button", { name: /Repeat tester/ });
   await guest.click();

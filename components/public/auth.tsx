@@ -1,12 +1,10 @@
 "use client";
-import { useText } from "@/components/appearance";
+import { Skeleton } from "@/components/journey";
 
 import { useSyncExternalStore } from "react";
 import { Access } from "../access";
 const subscribe = () => () => {};
 export function PublicAccess({ start }: { start: "register" | "login" }) {
-  const tr = useText();
-
   const ready = useSyncExternalStore(
     subscribe,
     () => true,
@@ -25,7 +23,7 @@ export function PublicAccess({ start }: { start: "register" | "login" }) {
         />
       ) : (
         <main className="access" aria-busy>
-          {tr("Ouverture…")}
+          <Skeleton />
         </main>
       )}
     </div>

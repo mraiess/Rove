@@ -45,3 +45,10 @@ R-05, R-06 and R-08 keep held deposits and open customer requests in the regular
 ## Decisions
 
 Proposed defaults are specific-car bookings, one operating location, staff-recorded money and shareable customer links. Confirm country, languages, currency, document requirements, deposit authority and methods, photo policy, delivery commitments and notification rules before enabling dependent production behavior. Category commitments require their own validated capacity rules. Payment processing and automated messaging require provider decisions.
+
+## Navigation, feedback and public visibility · R-01, R-07 to R-13
+
+- The calendar stays the default desk. Staff can bookmark a tab, refresh and use browser history. Team administration stays owner-only. The automatic date range adapts to the display while preserving the focus date. An explicit range selection takes precedence.
+- Field hints follow the selected language. Staff can cancel leaving a modified website from the desk link. Replacing or revoking a customer link, removing a pending device photo or withdrawing a time request requires confirmation.
+- Owners control publication. Only the home page and currently published agency addresses appear in the sitemap. The example catalogue remains a demonstration.
+- Match the [documented visual direction](docs/polish/CHECKLIST.md) in both languages and themes. Keep motion optional and status text legible without relying solely on colour.

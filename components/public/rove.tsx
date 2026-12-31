@@ -4,7 +4,7 @@ import { useText, PreferencesBar } from "@/components/appearance";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,7 +23,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { Brand, Thumb } from "../common";
+import { Brand, Thumb } from "../identity";
 import { post } from "@/lib/client";
 import "./rove.css";
 
@@ -179,7 +179,9 @@ function PlannerPreview() {
       </div>
       <div className="mini-body">
         <div className="mini-line">
-          <h2>{[tr("Planning de la flotte"), tr("Parc automobile"), tr("Suivi des cautions")][tab]}</h2>
+          <h2>
+            {[tr("Planning de la flotte"), tr("Parc automobile"), tr("Suivi des cautions")][tab]}
+          </h2>
           <div className="mini-date">
             <button
               aria-label={tr("Semaine précédente")}
@@ -272,7 +274,9 @@ function PlannerPreview() {
             </>
           ) : (
             <>
-              {tr("Aperçu interactif · Sélectionnez un véhicule pour voir un exemple de réservation.")}
+              {tr(
+                "Aperçu interactif · Sélectionnez un véhicule pour voir un exemple de réservation.",
+              )}
             </>
           )}
         </div>
@@ -285,6 +289,7 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
   const tr = useText();
 
   const router = useRouter();
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [menu, toggle] = useState(false);
   const [busy, wait] = useState(false);
   const [error, warn] = useState(false);
@@ -292,6 +297,28 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
     const hash = location.hash;
     if (hash.startsWith("#invite=") || hash === "#overview") location.replace("/app" + hash);
   }, []);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        toggle(false);
+        menuButton.current?.focus();
+      }
+    };
+    const outside = (event: Event) => {
+      if (event.target instanceof Element && !event.target.closest("#sections,.lp-menu"))
+        toggle(false);
+    };
+    document.getElementById("sections")?.querySelector("a")?.focus();
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [menu]);
   async function tryDemo() {
     wait(true);
     warn(false);
@@ -304,27 +331,27 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
     }
   }
   const enter = connected ? (
-    <Link className="lp-main" href="/app">
+    <Link prefetch={false} className="lp-main" href="/app">
       {tr("Mon espace")} <ArrowRight />
     </Link>
   ) : (
-    <Link className="lp-main" href="/inscription">
+    <Link prefetch={false} className="lp-main" href="/inscription">
       {tr("Créer mon agence")} <ArrowRight />
     </Link>
   );
   return (
     <div className="rove-public">
+      <button className="skip-content" onClick={() => document.querySelector("main")?.focus()}>
+        {tr("Skip to content")}
+      </button>
       <header className="lp-bar lp-width">
-        <Link aria-label="Accueil Rove" href="/">
+        <Link prefetch={false} aria-label="Accueil Rove" href="/">
           <Brand />
         </Link>
         <nav
           aria-label={tr("Navigation principale")}
           id="sections"
           className={menu ? "expanded" : ""}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") toggle(false);
-          }}
         >
           {[
             ["fonctionnalites", "Fonctionnalités"],
@@ -335,17 +362,18 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
               {tr(title)}
             </a>
           ))}
-          <Link className="lp-mobile" href={connected ? "/inscription" : "/login"}>
+          <Link prefetch={false} className="lp-mobile" href={connected ? "/inscription" : "/login"}>
             {connected ? tr("Créer une agence") : tr("Connexion")}
           </Link>
         </nav>
         <div className="lp-actions">
           <PreferencesBar />
-          <Link className="lp-login" href={connected ? "/inscription" : "/login"}>
+          <Link prefetch={false} className="lp-login" href={connected ? "/inscription" : "/login"}>
             {connected ? tr("Créer une agence") : tr("Connexion")}
           </Link>
           {enter}
           <button
+            ref={menuButton}
             className="lp-menu"
             aria-label={menu ? tr("Fermer le menu") : tr("Ouvrir le menu")}
             aria-expanded={menu}
@@ -356,16 +384,19 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
           </button>
         </div>
       </header>
-      <main>
+      <main tabIndex={-1}>
         <section className="lp-hero">
           <div className="lp-scenery">
-            <Image src="/horizon.png" sizes="100vw" alt="" fill priority />
+            <Image src="/horizon.png" sizes="100vw" alt="" fill preload fetchPriority="high" />
           </div>
           <div className="lp-intro">
+            <span className="journey-line" aria-hidden />
             <h1>
-              {tr("Votre agence de location,")}
-              <br />
-              <em>{tr("en un seul endroit.")}</em>
+              {tr("Votre agence de location")} <br />
+              <em>
+                {tr.locale === "fr" && <>de voitures </>}
+                <span>{tr("en un coup d’œil.")}</span>
+              </em>
             </h1>
             <p>
               {tr(
@@ -422,7 +453,7 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
                   "Choisissez vos véhicules, vos photos et vos tarifs. Partagez un lien pour que vos clients puissent explorer votre catalogue et vous demander un devis.",
                 )}
               </p>
-              <Link href="/agences/exemple" className="lp-main">
+              <Link prefetch={false} href="/agences/exemple" className="lp-main">
                 {tr("Voir une vitrine")} <ArrowUpRight />
               </Link>
             </div>
@@ -467,12 +498,18 @@ export function Showroom({ demo, connected }: { demo: boolean; connected: boolea
         </section>
       </main>
       <footer className="lp-width">
-        <Link href="/">
+        <Link prefetch={false} href="/">
           <Brand />
         </Link>
-        <Link href="/agences/exemple">{tr("Exemple de vitrine")}</Link>
-        <Link href="/login">{tr("Connexion")}</Link>
-        <Link href="/inscription">{tr("Créer une agence")}</Link>
+        <Link prefetch={false} href="/agences/exemple">
+          {tr("Exemple de vitrine")}
+        </Link>
+        <Link prefetch={false} href="/login">
+          {tr("Connexion")}
+        </Link>
+        <Link prefetch={false} href="/inscription">
+          {tr("Créer une agence")}
+        </Link>
       </footer>
     </div>
   );

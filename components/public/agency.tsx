@@ -20,7 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { type Catalogue, type DisplayCar } from "@/lib/showcase";
-import { Thumb } from "../common";
+import { Thumb } from "../identity";
 import "./agency.css";
 
 const money = (n: number, c: string, locale: string) =>
@@ -226,13 +226,16 @@ export function AgencyPage({
           ) : (
             <>
               {tr("Exemple d’agence fictive")}{" "}
-              <Link href="/">
+              <Link prefetch={false} href="/">
                 {tr("Découvrir Rove")} <ArrowUpRight />
               </Link>
             </>
           )}
         </div>
       )}
+      <button className="skip-content" onClick={() => document.getElementById("accueil")?.focus()}>
+        {tr("Skip to content")}
+      </button>
       <header className="agency-bar agency-width">
         <a className="agency-wordmark" href="#accueil">
           <span>{initials}</span>
@@ -248,10 +251,17 @@ export function AgencyPage({
           Contact
         </button>
       </header>
-      <main id="accueil">
+      <main id="accueil" tabIndex={-1}>
         <section className="agency-hero">
           <div className="road">
-            <Image src="/route.png" fill alt="" sizes="(max-width: 740px) 100vw, 65vw" priority />
+            <Image
+              src="/route.png"
+              fill
+              alt=""
+              sizes="(max-width: 740px) 100vw, 65vw"
+              preload
+              fetchPriority="high"
+            />
           </div>
           <div className="agency-width">
             <div className="agency-copy">
@@ -360,6 +370,7 @@ export function AgencyPage({
           </div>
           {!cars.length && (
             <div className="no-models">
+              <span className="journey-line" aria-hidden />
               {site.cars.length ? (
                 <>
                   {tr("Aucun véhicule ne correspond aux filtres.")}{" "}
@@ -407,7 +418,9 @@ export function AgencyPage({
         <button className="agency-action" onClick={() => open()}>
           {tr("Nous contacter")} <ArrowUpRight />
         </button>
-        <Link href="/">{tr("Vitrine créée avec Rove")}</Link>
+        <Link prefetch={false} href="/">
+          {tr("Vitrine créée avec Rove")}
+        </Link>
       </footer>
       <dialog
         ref={dialog}

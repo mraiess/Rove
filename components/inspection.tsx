@@ -52,7 +52,8 @@ function Preview({ id, caption, access }: { id: string; caption: string; access?
       if (src) URL.revokeObjectURL(src);
     };
   }, [id, token, code]);
-  if (!url || url === "error") return <small>{url ? tr("Preview unavailable") : tr("Loading…")}</small>;
+  if (!url || url === "error")
+    return <small>{url ? tr("Preview unavailable") : tr("Loading…")}</small>;
   return (
     <>
       <button
@@ -407,7 +408,9 @@ function Slot({
           )}
           {differentSlot ? (
             <small className="red">
-              {tr("The saved angle changed. Review the saved photo before discarding this local copy.")}
+              {tr(
+                "The saved angle changed. Review the saved photo before discarding this local copy.",
+              )}
             </small>
           ) : (
             needsReview && (
@@ -432,6 +435,7 @@ function Slot({
               type="button"
               className="link red"
               onClick={async () => {
+                if (!window.confirm(tr("Discard this unsent photo from this device?"))) return;
                 if (!localOnly) {
                   try {
                     await del(queueKey);
@@ -526,7 +530,9 @@ export function InspectionPanel({
   function remember(e: FormEvent<HTMLFormElement>) {
     if (!draftReady) return;
     const values = Object.fromEntries(new FormData(e.currentTarget));
-    void set(draftKey, values).catch(() => setDraftMessage("Unable to save this draft on your device."));
+    void set(draftKey, values).catch(() =>
+      setDraftMessage("Unable to save this draft on your device."),
+    );
   }
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -609,7 +615,10 @@ export function InspectionPanel({
             photo={photos.find((p) => p.phase === phase && p.angle === angle)}
             waiting={markWaiting}
             save={(photo) =>
-              setPhotos((prev) => [...prev.filter((p) => p.phase !== phase || p.angle !== angle), photo])
+              setPhotos((prev) => [
+                ...prev.filter((p) => p.phase !== phase || p.angle !== angle),
+                photo,
+              ])
             }
           />
         ))}

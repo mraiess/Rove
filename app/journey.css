@@ -1,0 +1,280 @@
+/* The route connects the two handovers. Use the same mark for a journey
+   that has not started, for loading and beside the main calls to action. */
+.journey-line,
+.empty::before {
+  display: block;
+  width: 124px;
+  aspect-ratio: 180/44;
+  margin: 0 auto;
+  background: url(/journey.svg) center / contain no-repeat;
+}
+.empty::before {
+  content: "";
+  margin-bottom: 14px;
+}
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+:where(button, a, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+button:is(.primary, .outline, .link, .icon):disabled {
+  opacity: 0.57;
+  box-shadow: none;
+}
+button:not(:disabled):active,
+a:is(.lp-main, .agency-action):active {
+  filter: brightness(0.93);
+}
+:where(.schedule, .desk-date, .summary, .trip, .entry, .page strong) {
+  font-variant-numeric: tabular-nums;
+}
+.page .heading h1 {
+  text-wrap: balance;
+}
+.page .heading h1::before {
+  content: "";
+  display: inline-block;
+  width: 0.51em;
+  height: 0.65em;
+  margin-inline: 0.13em 0.46em;
+  transform: skewX(-22deg);
+  border-inline: 0.19em solid var(--purple);
+  box-sizing: border-box;
+  padding-inline: 0.055em;
+}
+:where(.road-end, .entrance) :is(.link, .primary) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 28px;
+}
+:where(.road-end, .entrance) .primary {
+  min-height: 46px;
+  text-decoration: none;
+  font-weight: 650;
+}
+.road-end {
+  text-align: center;
+  align-items: stretch;
+}
+.road-end .brand {
+  align-self: center;
+}
+.road-end p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+.road-end .primary:hover {
+  background: #4933b9;
+}
+.public-access {
+  background: var(--canvas);
+}
+.entrance .gate {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  width: min(100%, 996px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 18px 54px #1d1b5510;
+}
+.entrance .gate .access-box {
+  box-shadow: none;
+  border: none;
+  width: 100%;
+  max-width: none;
+  margin: auto;
+  gap: 16px;
+  padding: clamp(28px, 4vw, 56px);
+}
+.entrance .gate h1 {
+  text-align: center;
+  font-size: clamp(25px, 2.3vw, 32px);
+  letter-spacing: -0.045em;
+  margin-bottom: 6px;
+}
+.entrance .postcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--pale);
+  min-width: 0;
+}
+.postcard > div:first-child {
+  padding: clamp(26px, 4vw, 60px) 8% 30px;
+}
+.postcard .journey-line {
+  margin: 0 0 18px;
+}
+.postcard p {
+  font-size: clamp(32px, 3.1vw, 46px);
+  font-weight: 720;
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  margin: 0;
+}
+.postcard em {
+  color: var(--purple-text);
+  font-style: normal;
+}
+.postcard .coast {
+  position: relative;
+  flex: 1;
+  min-height: 282px;
+}
+.coast img {
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+[data-appearance="dark"] .coast img {
+  filter: brightness(0.75) saturate(0.84);
+}
+.secret-field {
+  position: relative;
+}
+.secret-field input {
+  padding-inline-end: 48px;
+}
+.secret-field .reveal-secret {
+  position: absolute;
+  right: 4px;
+  top: 26px;
+  width: 38px;
+  height: 38px;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.secret-field .reveal-secret:hover {
+  background: var(--soft);
+  color: var(--purple);
+}
+.route-skeleton {
+  width: min(100%, 354px);
+  display: grid;
+  gap: 14px;
+  padding: 12px 0;
+}
+.route-skeleton i {
+  display: block;
+  background: var(--purple-wash);
+  border-radius: 9px;
+  height: 40px;
+}
+.route-skeleton i:first-of-type {
+  width: 58%;
+  height: 18px;
+}
+.route-skeleton i:last-child {
+  animation-delay: 0.25s;
+}
+@media (max-width: 780px) {
+  .entrance .postcard {
+    display: none;
+  }
+  .entrance .gate {
+    display: block;
+    max-width: 440px;
+    border-radius: 18px;
+  }
+  .entrance .gate .access-box {
+    padding: clamp(20px, 6vw, 32px);
+    gap: 13px;
+  }
+  .entrance .site-home:after {
+    content: "";
+    width: 92px;
+    height: 23px;
+    background: url(/journey.svg) center / contain no-repeat;
+  }
+  .entrance .site-home {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .entrance .gate h1 {
+    text-align: start;
+    margin-top: 6px;
+  }
+  .access-box input,
+  .access-box select {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settle {
+    from {
+      transform: translateY(5px);
+      opacity: 0.66;
+    }
+  }
+  @keyframes loaded {
+    from {
+      opacity: 0.45;
+    }
+    to {
+      opacity: 0.96;
+    }
+  }
+  @keyframes confirm-entry {
+    from {
+      scale: 0.93;
+      opacity: 0.3;
+    }
+  }
+  @keyframes approach {
+    from {
+      translate: 0 15px;
+    }
+  }
+  .route-skeleton i {
+    animation: loaded 0.8s ease-in-out alternate infinite;
+  }
+  .page > .heading,
+  .entrance .access-box,
+  .road-end,
+  .dialog-inner {
+    animation: settle 0.17s ease-out;
+  }
+  .toast,
+  .toast svg {
+    animation: confirm-entry 0.18s ease-out;
+  }
+  :where(button, a, .lp-features article, .agency-public article) {
+    transition:
+      color 0.14s,
+      background-color 0.14s,
+      box-shadow 0.16s,
+      filter 0.14s;
+  }
+  @supports (animation-timeline: view()) {
+    .lp-features h2,
+    .lp-store h2,
+    .lp-faq h2,
+    .agency-public article {
+      animation: approach linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+.field-hint {
+  color: var(--red-text);
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: start;
+}
+:is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--red-text);
+}

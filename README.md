@@ -2,6 +2,8 @@
 
 Rove is a shared rental desk for the owner and staff of a small agency. The local app connects vehicle availability, quotes, inspections, deposits and a private customer trip page. It uses Next.js, React, TypeScript and PostgreSQL.
 
+[Final local audit](docs/polish/REPORT.md) · [Screen and route checklist](docs/polish/CHECKLIST.md) · [Before and after gallery](docs/polish/index.html)
+
 ## Run locally
 
 Use Node.js 24, npm and Docker Compose. From this folder run the following commands.

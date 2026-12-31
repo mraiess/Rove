@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { useValidation } from "./validation";
 import { pageTitle } from "@/lib/page-titles";
 import { usePathname } from "next/navigation";
 import { Moon, Sun, Languages } from "lucide-react";
@@ -24,6 +25,7 @@ export function Appearance({
   const [language, setLanguage] = useState(initialLanguage);
   const [dark, setDark] = useState(initialDark);
   const path = usePathname();
+  useValidation(language);
   useEffect(() => {
     const title = pageTitle(path, language);
     if (title) document.title = title;

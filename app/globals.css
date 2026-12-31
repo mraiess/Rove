@@ -510,7 +510,7 @@ nav button[aria-current]::after {
   width: clamp(72px, 6.1vw, 100px);
   aspect-ratio: 1.5;
   flex: none;
-  background: url(/fleet.png) no-repeat;
+  background: url(/fleet.webp) no-repeat;
   background-size: 300% 300%;
   mix-blend-mode: multiply;
 }
@@ -590,6 +590,10 @@ nav button[aria-current]::after {
   opacity: 0;
   color: var(--purple);
 }
+.track:has(.bar) .cell {
+  align-items: flex-start;
+  padding-top: 4px;
+}
 .cell:hover svg,
 .cell:focus-visible svg {
   opacity: 1;
@@ -624,8 +628,8 @@ nav button[aria-current]::after {
 .bar {
   display: block;
   position: absolute;
-  top: 13px;
-  bottom: 13px;
+  top: 27px;
+  bottom: 6px;
   padding: 0 2px;
   text-align: left;
   overflow: hidden;
@@ -644,7 +648,13 @@ nav button[aria-current]::after {
   height: 100%;
 }
 .bar.maintenance .block {
-  background: repeating-linear-gradient(-45deg, var(--soft), var(--soft) 6px, var(--soft) 6px, var(--soft) 10px);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--soft),
+    var(--soft) 6px,
+    var(--soft) 6px,
+    var(--soft) 10px
+  );
 }
 .bar:hover .block {
   filter: saturate(1.18) brightness(0.97);
@@ -889,10 +899,6 @@ dialog .list {
   .lane:not(.header) {
     height: 76px;
   }
-  .bar {
-    top: 10px;
-    bottom: 10px;
-  }
   .right {
     gap: 4px;
   }
@@ -1059,10 +1065,6 @@ dialog .list {
   }
   .lane:not(.header) {
     height: 82px;
-  }
-  .bar {
-    top: 14px;
-    bottom: 14px;
   }
   .block strong {
     font-size: 12px;
@@ -1558,7 +1560,13 @@ details .entry {
   top: 0;
   right: 0;
   bottom: 0;
-  background: repeating-linear-gradient(-45deg, #c8c4ef, #c8c4ef 3px, var(--pale) 3px, var(--pale) 6px);
+  background: repeating-linear-gradient(
+    -45deg,
+    #c8c4ef,
+    #c8c4ef 3px,
+    var(--pale) 3px,
+    var(--pale) 6px
+  );
   border-radius: 0 6px 6px 0;
 }
 dialog:has(.enlarged) {
@@ -1823,4 +1831,27 @@ label.offer {
   line-height: 1.35;
   font-weight: 620;
   font-variant-numeric: tabular-nums;
+}
+.skip-content {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  background: var(--panel);
+  color: var(--purple-text);
+  padding: 12px 18px;
+  border-radius: 10px;
+  transform: translateY(-150%);
+}
+.skip-content:focus {
+  transform: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toast svg {
+  color: #6bf1b7;
+  flex-shrink: 0;
 }

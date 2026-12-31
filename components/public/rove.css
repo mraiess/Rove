@@ -135,7 +135,7 @@
   mask-image: linear-gradient(transparent, #000 12%, #000 95%, transparent);
 }
 .lp-scenery img {
-  object-fit: fill;
+  object-fit: cover;
 }
 .lp-intro {
   text-align: center;
@@ -808,7 +808,7 @@
     top: 36px;
   }
   .lp-scenery img {
-    object-fit: fill;
+    object-fit: cover;
   }
   .mini-head .brand {
     display: none;
@@ -966,5 +966,55 @@
   .lp-bar .brand {
     font-size: 23px;
     gap: 5px;
+  }
+}
+.lp-intro .journey-line {
+  margin-bottom: 16px;
+  width: 130px;
+}
+.lp-hero {
+  padding-top: clamp(32px, 3.25vw, 76px);
+}
+.lp-intro h1 {
+  font-size: clamp(40px, 5vw, 86px);
+  text-wrap: balance;
+}
+@media (max-width: 1050px) {
+  .lp-scenery {
+    top: 130px;
+    height: auto;
+    aspect-ratio: 1.95;
+    mask-image: linear-gradient(transparent, #000 30%, #000 90%, transparent);
+  }
+}
+@media (max-width: 740px) {
+  .lp-scenery {
+    top: 244px;
+    aspect-ratio: 1.8;
+  }
+  .lp-intro {
+    margin-bottom: 86px;
+  }
+  .lp-intro .journey-line {
+    width: 104px;
+    margin-bottom: 12px;
+  }
+  .lp-intro h1 {
+    font-size: clamp(33px, 8.9vw, 42px);
+  }
+}
+@media (max-width: 500px) {
+  .lp-scenery {
+    top: 335px;
+    aspect-ratio: 1.96;
+  }
+  .lp-intro {
+    margin-bottom: 96px;
+  }
+}
+
+@media (max-width: 540px) {
+  :lang(fr) .lp-intro h1 em span {
+    display: block;
   }
 }

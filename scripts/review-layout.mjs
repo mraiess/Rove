@@ -19,9 +19,12 @@ try {
   const check = async (name, axe = false) => {
     for (const [width, height] of [
       [320, 705],
+      [360, 844],
       [375, 795],
+      [390, 844],
       [430, 934],
       [690, 930],
+      [768, 1024],
       [812, 375],
       [852, 690],
       [980, 810],
@@ -30,6 +33,7 @@ try {
       [1190, 755],
       [1280, 960],
       [1440, 960],
+      [1920, 1024],
     ]) {
       await page.setViewportSize({ width, height });
       await page.evaluate(() => document.fonts.ready);
@@ -79,7 +83,8 @@ try {
         ]);
     }
   };
-  const origin = "http://127.0.0.1:3300/";
+  const origin =
+    process.env.ROVE_QA_PORT === "3310" ? "http://127.0.0.1:3310/" : "http://127.0.0.1:3300/";
   await page.emulateMedia({ reducedMotion: "reduce" });
   const url = async (path) => {
     await page.goto(origin + path);
@@ -161,7 +166,7 @@ try {
     await check(lang + "lighteditor");
     console.log(lang, verifications, "layout checks completed so far");
   }
-  assert.equal(verifications, 816);
+  assert.equal(verifications, 1088);
   assert.deepEqual(errors, []);
   assert.deepEqual([...overflow], []);
   assert.deepEqual(violations, []);

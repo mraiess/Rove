@@ -387,7 +387,7 @@ export function Register({ data, currency }: { data: Workspace; currency: string
         <div className="small-tools">
           <select
             aria-label={tr("Register activity")}
-            value={deposits ? tr("deposit") + (tr.locale === "en" ? "s" : "") : "rentals"}
+            value={deposits ? "deposits" : "rentals"}
             onChange={(e) => setStream(e.target.value)}
           >
             <option value="rentals">{tr("Rental payments")}</option>

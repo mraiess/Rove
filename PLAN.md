@@ -15,6 +15,13 @@ The local application covers packages B–G and I–K, plus the automated checks
 | I | B, C, G, H | Present Rove publicly and give each agency a separate opt-in catalogue. Verify owner-only editing, pre-publication privacy, cross-agency isolation, publication, enquiries and withdrawal |
 | J | B through I | Localise staff, public and trip screens, add persistent light and dark themes and check critical workflows, keyboard access and layout across languages |
 | K | C, D, I, J | R-13, R-09 and R-10. Create a car with a private photo, manage it from Fleet and explicitly copy it to a public offer. Check a new agency as well as the demo. |
+| L | B through K | R-01 through R-13. Audit the complete desk and public paths with isolated fixtures, measure first, polish and repeat the checks. |
+
+## Final polish · 31 December 2026
+
+Package L covers R-01 through R-13. See the [screen inventory and design direction](docs/polish/CHECKLIST.md), [comparison gallery](docs/polish/index.html) and [audit report](docs/polish/REPORT.md) for evidence, scope and outstanding field work. Kept the operating policies, permissions and data model. No live migration, deployment or new service.
+
+The production build passed lint, type checking, 34 unit and integration tests, 38 Chromium scenarios, the HTTPS rehearsal and the two-agency restore drill. All data for the verification came from local fixtures.
 
 ## Fleet photos and first rental · 30 December 2026
 
