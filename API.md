@@ -2,6 +2,14 @@
 
 The [route handler](app/api/v1/%5Baction%5D/route.ts) exposes the following paths under `/api/v1/`. Use same-origin JSON POST with `Content-Type: application/json` unless the table specifies a different method or body. Timestamps are ISO 8601 with an explicit offset. Monetary values are integer minor units. For example, 12500 represents 125.00 in the selected currency.
 
+### Request boundaries
+
+JSON commands accept an object. The streamed body limit is 16,384 bytes, or 256,000 for `site`, `import` and `import-preview`. Photo requests require a declared length and may carry up to 8,388,608 bytes of image data. Multipart requests allow another 32,768 bytes of framing and metadata. Size checks run before parsing and during streaming. Oversize input returns 413 and malformed JSON returns 422. An unsupported request origin or content type returns 403.
+
+### Discovery
+
+`GET /robots.txt` points to `/sitemap.xml` and disallows the API. The sitemap reads only the slugs of published agencies. Both use the configured public origin. Session and booking authorization remains mandatory regardless of crawler directives.
+
 ## Accounts and agency
 
 | Path | Contract |
