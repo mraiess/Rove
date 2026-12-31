@@ -55,8 +55,8 @@ export async function observe(page: Page) {
   });
 }
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  page: async ({ page }, runTest) => {
     await observe(page);
-    await use(page);
+    await runTest(page);
   },
 });
