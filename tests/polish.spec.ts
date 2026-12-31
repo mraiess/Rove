@@ -110,6 +110,10 @@ test("invalid and long access fields show local guidance and retain input offlin
   await expect(email).toHaveValue("qa@example.test");
   await context.setOffline(false);
   await page.goto("/inscription");
+  await email.fill("incorrect");
+  await email.press("Enter");
+  await expect(page.locator('[name=company]')).toBeFocused();
+  await expect(email).toHaveAccessibleDescription(/exemple.fr/);
   await action(page, "Créer mon agence").click();
   await expect(page.locator("[name=company]")).toHaveAttribute("aria-invalid", "true");
   await page.locator("[name=company]").fill("a".repeat(2000));

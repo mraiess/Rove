@@ -67,7 +67,9 @@ export function useValidation(language: Language) {
       label.append(hint);
       messages.set(input, hint);
     }
-    const events = ["invalid", "input", "change"];
+    // On Enter the browser may emit change as it moves focus to the
+    // first invalid field. Clear a hint only when the value is edited.
+    const events = ["invalid", "input"];
     for (const type of events) document.addEventListener(type, report, true);
     return () => {
       for (const type of events) document.removeEventListener(type, report, true);
