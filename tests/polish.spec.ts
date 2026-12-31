@@ -241,3 +241,23 @@ test("a failed workspace read offers a keyboard retry, and invalid inputs do not
   await page.goto("/agences/exemple");
   await expect(page.locator("article").filter({ hasText: "QA-123" })).toHaveCount(0);
 });
+
+test("the daily register selection and its totals stay in sync in both languages", async ({
+  page,
+}) => {
+  await demo(page);
+  await action(page, "Vue d’ensemble").click();
+  const register = page.locator(".cash-register");
+  const select = register.locator("select").first();
+  await select.selectOption("deposits");
+  await expect(select).toHaveValue("deposits");
+  await expect(register).toContainText("Cautions reçues moins remboursements");
+  await action(page, "FR · Passer en anglais").click();
+  await expect(select).toHaveValue("deposits");
+  await expect(register).toContainText("Deposits received less refunds");
+  await select.selectOption("rentals");
+  await expect(select).toHaveValue("rentals");
+  await expect(register).toContainText("Net rental receipts");
+  await action(page, "EN · Switch to French").click();
+  await expect(select).toHaveValue("rentals");
+});
