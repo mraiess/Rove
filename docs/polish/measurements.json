@@ -1,9 +1,9 @@
 {
   "baseline": "6a21b30",
-  "build": "d4452d1",
+  "build": "eaeb85b",
   "browserEvents": {
     "clicks": {
-      "BUTTON": 580,
+      "BUTTON": 585,
       "SUMMARY": 12,
       "A": 12
     },
@@ -127,27 +127,27 @@
   },
   "after": {
     "home": {
-      "fetchTime": "2026-12-31T08:36:04.885Z",
+      "fetchTime": "2026-12-31T08:52:23.131Z",
       "lighthouseVersion": "13.9.1",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "formFactor": "mobile",
       "throttling": "simulate",
       "scores": {
-        "performance": 96,
+        "performance": 97,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 911.6215,
-        "largest-contentful-paint": 2296.8376,
-        "total-blocking-time": 182.6893,
+        "first-contentful-paint": 926.0288,
+        "largest-contentful-paint": 2332.0504,
+        "total-blocking-time": 146.4856,
         "cumulative-layout-shift": 0.0021,
-        "total-byte-weight": 428444
+        "total-byte-weight": 428434
       }
     },
     "sample": {
-      "fetchTime": "2026-12-31T08:36:12.880Z",
+      "fetchTime": "2026-12-31T08:52:31.494Z",
       "lighthouseVersion": "13.9.1",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "formFactor": "mobile",
@@ -159,11 +159,11 @@
         "seo": 69
       },
       "metrics": {
-        "first-contentful-paint": 907.1661,
-        "largest-contentful-paint": 1807.1661,
-        "total-blocking-time": 70.5,
+        "first-contentful-paint": 908.1131,
+        "largest-contentful-paint": 1808.1131,
+        "total-blocking-time": 91.5,
         "cumulative-layout-shift": 0.0201,
-        "total-byte-weight": 408103
+        "total-byte-weight": 408093
       }
     },
     "views": [
@@ -213,13 +213,13 @@
       }
     },
     "localProfile": [
-      "Sample with 25 cars, 3,600 closed bookings and 10,800 postings. Full JSON bytes 5870150 gzip bytes 475648",
-      "Unbounded agency read median (ms) 302.0",
-      "Desk JSON bytes 37633 gzip bytes 3918",
-      "Desk read median (ms) 38.0",
-      "Earlier bookings search median (ms) 21.9",
-      "Four simultaneous desk reads median (ms) 67.9",
-      "Unchanged authorized refresh median (ms) 4.2"
+      "Sample with 25 cars, 3,600 closed bookings and 10,800 postings. Full JSON bytes 5870150 gzip bytes 474212",
+      "Unbounded agency read median (ms) 344.0",
+      "Desk JSON bytes 37633 gzip bytes 3909",
+      "Desk read median (ms) 40.4",
+      "Earlier bookings search median (ms) 23.5",
+      "Four simultaneous desk reads median (ms) 59.1",
+      "Unchanged authorized refresh median (ms) 4.0"
     ]
   }
 }
