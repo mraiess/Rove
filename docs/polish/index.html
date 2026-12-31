@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Rove · Revue visuelle</title>
+  <link rel="icon" href="../../app/icon.svg" />
+  <style>
+    @font-face {
+      font-family: DM;
+      font-display: swap;
+      src: url(../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f7fb;
+      color: #151e3c;
+      font:
+        16px/1.5 DM,
+        system-ui,
+        sans-serif;
+    }
+    header,
+    article {
+      width: min(1580px, 94%);
+      margin: auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 26px 0 14px;
+    }
+    header a,
+    .counter {
+      color: #5340bc;
+      font-weight: 650;
+    }
+    header strong {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+    }
+    header img {
+      width: 32px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 50px);
+      margin: 12px 0 4px;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+    p {
+      margin: 0 0 18px;
+      color: #495269;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 6px;
+    }
+    .controls,
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button,
+    select {
+      font: inherit;
+      font-weight: 600;
+      line-height: 1;
+      border: 1px solid #ccd1e4;
+      color: inherit;
+      background: white;
+      min-height: 44px;
+      border-radius: 10px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      background: #ece8ff;
+    }
+    button[aria-pressed="true"] {
+      background: #5940d9;
+      color: white;
+      border-color: #5940d9;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    :focus-visible {
+      outline: 3px solid #5940d9;
+      outline-offset: 3px;
+    }
+    select {
+      width: min(62vw, 350px);
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      padding-bottom: 36px;
+      max-width: 1660px;
+      margin: auto;
+    }
+    section.phone {
+      max-width: 824px;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+    figcaption {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 0;
+      font-weight: 650;
+    }
+    figcaption::before {
+      content: "";
+      background: #827c98;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    figure + figure figcaption::before {
+      background: #178362;
+    }
+    figure a {
+      display: block;
+      cursor: zoom-in;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: white;
+      box-shadow: 0 8px 36px #151e3c10;
+      border-radius: 10px;
+      border: 1px solid #dce1ef;
+    }
+    .counter {
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      border-top: 1px solid #dce1ef;
+      padding: 14px 0 22px;
+      color: #59637b;
+      font-size: 14px;
+    }
+    @media (max-width: 710px) {
+      section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      section.phone {
+        max-width: 390px;
+      }
+      header {
+        padding: 18px 0 6px;
+      }
+      header strong {
+        font-size: 18px;
+        gap: 7px;
+      }
+      nav,
+      .controls {
+        gap: 6px;
+      }
+      .controls {
+        flex-wrap: wrap;
+      }
+      button,
+      select {
+        font-size: 14px;
+        padding: 0 11px;
+      }
+      .pager {
+        width: 100%;
+      }
+      select {
+        flex: auto;
+        min-width: 0;
+      }
+    }
+  </style>
+  <header>
+    <strong><img alt="" src="../../app/icon.svg" />Rove · Revue visuelle</strong>
+    <span class="counter" aria-live="polite"></span>
+  </header>
+  <article>
+    <h1></h1>
+    <p id="detail"></p>
+    <nav aria-label="Comparaison">
+      <div class="pager">
+        <button id="previous" aria-label="Écran précédent">←</button>
+        <select aria-label="Écran"></select>
+        <button id="next" aria-label="Écran suivant">→</button>
+      </div>
+      <div class="controls">
+        <button id="desktop" aria-pressed="true">Ordinateur</button>
+        <button id="mobile" aria-pressed="false">Mobile</button>
+        <button id="night" aria-pressed="false">Mode nuit</button>
+      </div>
+    </nav>
+    <section aria-label="Captures">
+      <figure>
+        <figcaption>Avant</figcaption>
+        <a target="_blank" rel="noopener"><img alt="" /></a>
+      </figure>
+      <figure>
+        <figcaption>Après</figcaption>
+        <a target="_blank" rel="noopener"><img alt="" /></a>
+      </figure>
+    </section>
+    <footer>
+      Données fictives · Chromium · Sélectionnez une capture pour l’ouvrir en taille réelle. Le
+      contenu du planning dépend de l’heure de chaque essai.
+    </footer>
+  </article>
+  <script>
+    const views = [
+      [
+        "home",
+        "Accueil",
+        "Le titre indique la location automobile dès le premier écran. Le paysage garde ses proportions.",
+      ],
+      [
+        "login",
+        "Connexion",
+        "Le même trajet relie l’accueil au bureau. Le mot de passe peut être affiché à la demande.",
+      ],
+      [
+        "signup",
+        "Création d’agence",
+        "Les indications de saisie restent liées aux champs, dans la langue choisie.",
+      ],
+      [
+        "agency",
+        "Catalogue public",
+        "Les photos et les tarifs sont prioritaires. Le bureau reste privé.",
+      ],
+      [
+        "overview",
+        "Vue d’ensemble",
+        "Les indicateurs gardent des chiffres alignés. Le lien direct ouvre la synthèse.",
+      ],
+      [
+        "calendar",
+        "Planning",
+        "Une bande de 27 px reste disponible au-dessus des réservations. La vue automatique conserve le jour sélectionné.",
+      ],
+      [
+        "bookings",
+        "Réservations",
+        "Après un retour arrière, la liste reste accessible via son propre onglet.",
+      ],
+      [
+        "quote-form",
+        "Nouveau devis",
+        "Le nom du client doit comporter au moins un caractère visible. Le dialogue garde le focus.",
+      ],
+      [
+        "fleet",
+        "Flotte",
+        "Les photos privées et les illustrations de remplacement restent distinctes.",
+      ],
+      [
+        "deposits",
+        "Cautions",
+        "Les montants utilisent des chiffres de largeur fixe pour faciliter la lecture des colonnes.",
+      ],
+      [
+        "team",
+        "Équipe",
+        "Un lien direct ouvre cette vue pour le propriétaire. Les employés restent sur le planning.",
+      ],
+      [
+        "editor",
+        "Éditeur de vitrine",
+        "Un avertissement protège les modifications avant un départ par le lien de retour.",
+      ],
+      ["editor-locked", "Éditeur sans session", "Le message oriente le visiteur vers le bureau."],
+      [
+        "desk-login",
+        "Accès au bureau",
+        "La connexion intégrée suit la même présentation que la page publique.",
+      ],
+      ["trip-code", "Accès locataire", "Le code est demandé séparément du lien de location."],
+      [
+        "trip-offer",
+        "Offre du locataire",
+        "Le prix, la caution et les conditions restent visibles avant l’acceptation.",
+      ],
+      [
+        "trip-booked",
+        "Réservation confirmée",
+        "Les demandes d’horaire ne sont retirées qu’après confirmation.",
+      ],
+      [
+        "trip-missing",
+        "Lien de location manquant",
+        "Le locataire est guidé vers le lien complet transmis par l’agence.",
+      ],
+      [
+        "agency-missing",
+        "Vitrine indisponible",
+        "Une vitrine retirée ou inconnue renvoie le même écran, sans exposer son statut.",
+      ],
+      [
+        "not-found",
+        "Page introuvable",
+        "Le message suit la langue choisie et permet de retrouver l’accueil.",
+      ],
+    ];
+    const $ = (s) => document.querySelector(s),
+      select = $("select");
+    for (const [key, title] of views) select.add(new Option(title, key));
+    let width = 1440,
+      dark = false;
+    function render() {
+      const [key, title, detail] = views[select.selectedIndex];
+      $("h1").textContent = title;
+      $("#detail").textContent = detail;
+      $(".counter").textContent = select.selectedIndex + 1 + " / " + views.length;
+      const night = dark;
+      $("#night").setAttribute("aria-pressed", night);
+      $("#desktop").setAttribute("aria-pressed", width === 1440);
+      $("#mobile").setAttribute("aria-pressed", width === 390);
+      $("section").classList.toggle("phone", width === 390);
+      document.querySelectorAll("figure").forEach((figure, i) => {
+        const folder = i ? (night ? "night" : "after") : "before",
+          img = figure.querySelector("img");
+        const label = (i ? (night ? "Après · Nuit" : "Après") : "Avant") + " · " + width + " px";
+        figure.querySelector("figcaption").textContent = label;
+        img.alt = title + " · " + label;
+        img.src = folder + "/" + key + "-" + width + ".jpg";
+        figure.querySelector("a").href = img.src;
+      });
+      history.replaceState(null, "", "#" + key + "-" + width + (dark ? "-nuit" : ""));
+    }
+    function move(step) {
+      select.selectedIndex = (select.selectedIndex + step + views.length) % views.length;
+      render();
+    }
+    $("#next").onclick = () => move(1);
+    $("#previous").onclick = () => move(-1);
+    $("#desktop").onclick = () => {
+      width = 1440;
+      render();
+    };
+    $("#mobile").onclick = () => {
+      width = 390;
+      render();
+    };
+    $("#night").onclick = () => {
+      dark = !dark;
+      render();
+    };
+    select.onchange = render;
+    const current = views.find(
+      ([key]) =>
+        location.hash.startsWith("#" + key + "-390") || location.hash.startsWith("#" + key + "-1440"),
+    );
+    if (current) select.value = current[0];
+    if (current ? location.hash.includes("-390") : innerWidth < 710) width = 390;
+    dark = location.hash.endsWith("-nuit");
+    render();
+  </script>
+</html>

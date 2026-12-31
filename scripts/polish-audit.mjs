@@ -107,11 +107,15 @@ async function inspect(p, name, selector = "h1", screens = true) {
     results.states++;
     if (bad.length) results.issues.push({ name, width, bad });
     if (![390, 1440].includes(width)) continue;
-    const night = phase === "after" && screens && name !== "quote-form";
+    const night = phase === "after" && screens;
     const theme = p.locator(".preferences button[aria-pressed]").first();
+    // The open quote dialog makes the toolbar inert. Exercise the same
+    // preference callback for that screenshot without dismissing the form.
+    const switchTheme = () =>
+      name === "quote-form" ? theme.evaluate((button) => button.click()) : theme.click();
     for (const themeName of night ? [phase, "night"] : [phase]) {
       if (themeName === "night") {
-        await theme.click();
+        await switchTheme();
         await p.locator('html[data-appearance="dark"]').waitFor();
         await p.evaluate(() => window.scrollTo(0, 0));
       }
@@ -136,7 +140,7 @@ async function inspect(p, name, selector = "h1", screens = true) {
           themeName,
         ]);
       if (themeName === "night") {
-        await theme.click();
+        await switchTheme();
         await p.locator('html[data-appearance="light"]').waitFor();
       }
     }
