@@ -22,11 +22,11 @@ Rove aide le propriétaire d’une petite agence, ses employés et le locataire 
 | Identité | `/login`, `/inscription`, `/app` sans session, `/app#invite=…`. Connexion, création, récupération, invitation, mot de passe, révocation et déconnexion | desk, vitrines, reservations |
 | Pilotage | `/app#overview`. Responsable et équipe. Disponibilités, activité, alertes, affectation, graphiques, caisse, réglages, import et export propriétaire | desk, dispatch |
 | Planning | `/app`. Jour, trois jours, semaine, date, recherche, filtres, réservations concurrentes, nettoyage et maintenance | desk, time, dispatch |
-| Réservations | Recherche et historique. Devis et alternatives, option, confirmation, modification, annulation, prolongation, nouvelle location et échange | desk, reservations |
-| Flotte | Premier véhicule, photo, recherche bilingue, copie publique, validation après retour, indisponibilité | vehicle-photos, desk |
+| Réservations | `/app#bookings`. Recherche et historique. Devis et alternatives, option, confirmation, modification, annulation, prolongation, nouvelle location et échange | desk, reservations |
+| Flotte | `/app#fleet`. Premier véhicule, photo, recherche bilingue, copie publique, validation après retour, indisponibilité | vehicle-photos, desk |
 | Remise et retour | Compteur, carburant, vues guidées, exception propriétaire, reprise, suppression locale et comparaison | desk, reservations |
-| Cautions | Chaque devise, avance, règlement, avoir, restitution, déduction avec validation, registre journalier et CSV | desk, reservations, dispatch |
-| Équipe | Propriétaire, invitation, affectation, retrait d’accès. Employé sans droits d’administration | desk, vehicle-photos |
+| Cautions | `/app#deposits`. Chaque devise, avance, règlement, avoir, restitution, déduction avec validation, registre journalier et CSV | desk, reservations, dispatch |
+| Équipe | `/app#team`. Propriétaire, invitation, affectation, retrait d’accès. Employé sans droits d’administration | desk, vehicle-photos |
 | Publication | `/app/vitrine` propriétaire, brouillon, photos, aperçu, publication et retrait. Visiteur refusé | vitrines, vehicle-photos |
 | Catalogue | `/agences/[slug]`, dont `exemple`. Filtre, tri, contact, dates, message préparé. `/agences/[slug]/photos/[id]` accessible seulement si publiée | vitrines, vehicle-photos |
 | Locataire | `/trip` lien absent, code, offre, validation, modifications d’horaires, demande, reçus, photos, fichier calendrier, verrouillage | desk, appearance, vehicle-photos |
@@ -34,12 +34,19 @@ Rove aide le propriétaire d’une petite agence, ses employés et le locataire 
 
 ### Serveur
 
-- [ ] `/api/v1/[action]` en lecture. workspace, site, photo, vehicle-photo, catalogue-image. Contrôle de session, identité, accès propriétaire et agence.
-- [ ] Accès et consultation. login, register, join, demo, logout, recover, account, history, trip, trip-photo.
-- [ ] Écritures. bookings, reschedule, transition, extend, terms, share, unshare, reply, decide, money, clearance, assign, vehicles, vehicle-photo, catalogue-image, catalogue-copy, photo, site, settings, import-preview, import, export, invite, disable, revoke-invite.
-- [ ] Vérifier les droits côté serveur, entrées invalides et trop longues, origine, formats d’images, requêtes paramétrées, révisions, soumissions répétées, perte de réponse et accès après révocation.
-- [ ] Vérifier les métadonnées publiques et privées, robots, sitemap, aperçu de partage, icône, erreurs et retour clavier.
-- [ ] Refaire les contrôles avec le build final. Distinguer les mesures locales, les vérifications automatisées et les essais physiques.
+Les cases désignent les familles de commandes parcourues dans le code et les tests. Le détail des observations et les limites de la couverture figurent dans le [rapport](REPORT.md).
+
+- [x] `/api/v1/[action]` en lecture. workspace, site, photo, vehicle-photo, catalogue-image. Contrôle de session, identité, accès propriétaire et agence.
+- [x] Accès et consultation. login, register, join, demo, logout, recover, account, history, trip, trip-photo.
+- [x] Écritures. bookings, reschedule, transition, extend, terms, share, unshare, reply, decide, money, clearance, assign, vehicles, vehicle-photo, catalogue-image, catalogue-copy, photo, site, settings, import-preview, import, export, invite, disable, revoke-invite.
+- [x] Vérifier les droits côté serveur, entrées invalides et trop longues, origine, formats d’images, requêtes paramétrées, révisions, soumissions répétées, perte de réponse et accès après révocation.
+- [x] Vérifier les métadonnées publiques et privées, robots, sitemap, aperçu de partage, icône, erreurs et retour clavier.
+- [x] Refaire les contrôles avec le build final. Distinguer les mesures locales, les vérifications automatisées et les essais physiques.
+
+### Navigation publique et découverte
+
+- [x] Contrôler les réponses de `/robots.txt`, `/sitemap.xml`, `/favicon.ico`, `/icon.svg` et `/rove-social.jpg`. Vérifier l’absence des données privées, la présence des seules vitrines publiées et leur retrait.
+- [x] Ouvrir les écrans en clair et en nuit. [Comparer les captures](index.html) sur mobile et ordinateur.
 
 ## Critique des captures initiales
 
