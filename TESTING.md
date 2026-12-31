@@ -11,7 +11,24 @@
 
 ## Display and layout checks
 
-Run `npm run verify` to include the [display scenarios](tests/appearance.spec.ts) and [formatting checks](tests/i18n.test.ts). After a production build, run `npm start` with local demo access enabled. In another terminal in this folder run `node scripts/review-layout.mjs`. The script launches Chromium on the loopback origin and creates two fictional demo agencies. It checks 17 views at 12 screen sizes in both languages and themes. It also checks selected accessibility rules on public and editor views. An unexpected exception, overflow or rule violation fails the run. Intentionally scrollable content such as a weekly calendar is excluded from the overflow check.
+The local Compose database must be healthy. Run `npm run verify` to build and exercise the application. Set `ROVE_FORM_AUDIT=1` to append anonymous event counts and native constraint probes to `.git/polish/forms.ndjson`. These probes use copies of fields and submit no additional commands. The browser specs run against a dedicated synthetic schema. Only run this procedure on the local Compose database.
+
+After the production build, launch the disposable server from the repository root using `node --env-file=.env --import tsx scripts/browser-server.ts`. In a second terminal run the following commands sequentially. Stop the disposable server with Ctrl+C after the checks.
+
+```sh
+node scripts/review-interactions.mjs
+node scripts/review-forms.mjs
+ROVE_QA_PORT=3310 node scripts/review-layout.mjs
+node scripts/polish-audit.mjs after
+node scripts/source-review.mjs
+npm audit
+```
+
+The [interaction sweep](scripts/review-interactions.mjs) opens public links, vehicle and booking details, filters and charts. It does not send external mail or call phone numbers. The [field sweep](scripts/review-forms.mjs) checks real interfaces with empty, malformed, out-of-range and very long inputs, including amounts, dates, fuel and access codes. These scripts expect the demo content on port 3310.
+
+The [responsive check](scripts/review-layout.mjs) covers 17 views, 16 sizes, two languages and both themes. Without the port setting it uses the original local demo server on port 3300 and creates two fictional agencies there. Use the disposable server above for an isolated run. Explicitly scrollable regions such as an expanded weekly schedule are excluded from overflow detection.
+
+The [visual audit](scripts/polish-audit.mjs) refreshes the tracked after and night screenshots and records the local console, response, layout and axe findings under `.git/polish`. The [source review](scripts/source-review.mjs) inventories tracked code, query interpolation and common credential patterns across reachable Git blobs. See the [report](docs/polish/REPORT.md) for limits and measured results.
 
 For field acceptance, repeat the French and English handover with an owner and an employee on real devices. Check camera prompts and permissions, browser-specific date entry, screen readers, bright sunlight, low light and paper output.
 
